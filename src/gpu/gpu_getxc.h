@@ -34,7 +34,7 @@ __global__ void get_cshell_density_kernel()
 #endif
 {
     unsigned int offset = blockIdx.x*blockDim.x+threadIdx.x;
-    int totalThreads = blockDim.x*gridDim.x;
+    unsigned int totalThreads = blockDim.x*gridDim.x;
 
     for (QUICKULL gid = offset; gid < devSim_dft.npoints; gid += totalThreads) {
         int bin_id    = devSim_dft.bin_locator[gid];
@@ -44,6 +44,9 @@ __global__ void get_cshell_density_kernel()
         QUICKDouble gridx = devSim_dft.gridx[gid];
         QUICKDouble gridy = devSim_dft.gridy[gid];
         QUICKDouble gridz = devSim_dft.gridz[gid];
+
+        // evaluate every basis function of the bin once for this point
+        xc_phi_cache_fill(gridx, gridy, gridz, bfloc_st, bfloc_end, offset, totalThreads);
 
         QUICKDouble density = 0.0;
         QUICKDouble gax = 0.0;
@@ -61,7 +64,7 @@ __global__ void get_cshell_density_kernel()
             int ibas = (int) devSim_dft.basf[i];
             QUICKDouble phi, dphidx, dphidy, dphidz;
 
-            pteval_new(gridx, gridy, gridz, &phi, &dphidx, &dphidy, &dphidz, devSim_dft.primf, devSim_dft.primf_locator, ibas, i);
+            xc_phi_get(gridx, gridy, gridz, bfloc_st, i, ibas, offset, totalThreads, &phi, &dphidx, &dphidy, &dphidz);
 
             if (abs(phi+dphidx+dphidy+dphidz) >= devSim_dft.XCCutoff ) {
 
@@ -90,7 +93,7 @@ __global__ void get_cshell_density_kernel()
                     int jbas = devSim_dft.basf[j];
                     QUICKDouble phi2, dphidx2, dphidy2, dphidz2;
 
-                    pteval_new(gridx, gridy, gridz, &phi2, &dphidx2, &dphidy2, &dphidz2, devSim_dft.primf, devSim_dft.primf_locator, jbas, j);
+                    xc_phi_get(gridx, gridy, gridz, bfloc_st, j, jbas, offset, totalThreads, &phi2, &dphidx2, &dphidy2, &dphidz2);
 
                     QUICKDouble denseij = LOC2(devSim_dft.dense, ibas, jbas, devSim_dft.nbasis, devSim_dft.nbasis);
 #ifdef OSHELL
@@ -137,14 +140,30 @@ __global__ void get_cshell_density_kernel()
 }
 
 
+/*
+   XC energy and potential (Fock matrix) contributions of the grid points.
+
+   pt_out == NULL: each thread handles whole grid points and accumulates the
+   energies and the lower triangle of o with atomics (fallback path).
+
+   pt_out != NULL ("point mode", first step of the atomic-free path): only the
+   functional is evaluated. For every point gid the kernel stores, in the
+   arrays of length npoints laid out one after the other in pt_out,
+     XC_PT_C0, XC_PT_CX, XC_PT_CY, XC_PT_CZ : 0.5 * dfdr * w, xdot * w, ydot * w, zdot * w
+     (open shell, also XC_PT_C0B ... XC_PT_CZB for the beta spin),
+     XC_PT_EXC, XC_PT_AEL, XC_PT_BEL       : the point's contributions to Eelxc, aelec, belec,
+   all zero if the density is below DMCutoff. The Fock matrix is then built per
+   bin by getxc_bin_kernel and the energies are summed by getxc_energy_reduce_kernel
+   (gpu_getxc.cu).
+*/
 #ifdef OSHELL
-__global__ void oshell_getxc_kernel()
+__global__ void oshell_getxc_kernel(QUICKDouble * const pt_out)
 #else
-__global__ void cshell_getxc_kernel()
+__global__ void cshell_getxc_kernel(QUICKDouble * const pt_out)
 #endif
 {
     unsigned int offset = blockIdx.x*blockDim.x+threadIdx.x;
-    int totalThreads = blockDim.x*gridDim.x;
+    unsigned int totalThreads = blockDim.x*gridDim.x;
 
     for (QUICKULL gid = offset; gid < devSim_dft.npoints; gid += totalThreads) {
         int bin_id    = devSim_dft.bin_locator[gid];
@@ -290,6 +309,25 @@ __global__ void cshell_getxc_kernel()
             }
 #endif
 
+            if (pt_out != NULL) {
+                const QUICKULL np = devSim_dft.npoints;
+
+                pt_out[XC_PT_C0 * np + gid] = 0.5 * dfdr * weight;
+                pt_out[XC_PT_CX * np + gid] = xdot * weight;
+                pt_out[XC_PT_CY * np + gid] = ydot * weight;
+                pt_out[XC_PT_CZ * np + gid] = zdot * weight;
+#ifdef OSHELL
+                pt_out[XC_PT_C0B * np + gid] = 0.5 * dfdrb * weight;
+                pt_out[XC_PT_CXB * np + gid] = xdotb * weight;
+                pt_out[XC_PT_CYB * np + gid] = ydotb * weight;
+                pt_out[XC_PT_CZB * np + gid] = zdotb * weight;
+#endif
+                pt_out[XC_PT_EXC * np + gid] = _tmp;
+                pt_out[XC_PT_AEL * np + gid] = weight * density;
+                pt_out[XC_PT_BEL * np + gid] = weight * densityb;
+                continue;
+            }
+
 #if defined(USE_LEGACY_ATOMICS)
             GPUATOMICADD(&devSim_dft.DFT_calculated[0].Eelxc, _tmp, OSCALE);
             GPUATOMICADD(&devSim_dft.DFT_calculated[0].aelec, weight * density, OSCALE);
@@ -300,39 +338,66 @@ __global__ void cshell_getxc_kernel()
             atomicAdd(&devSim_dft.DFT_calculated[0].belec, weight * densityb);
 #endif
 
-            for (int i = bfloc_st; i< bfloc_end; ++i) {
+            // evaluate every basis function of the bin once for this point
+            xc_phi_cache_fill(gridx, gridy, gridz, bfloc_st, bfloc_end, offset, totalThreads);
+
+            // The host reads only the lower triangle of o (LOC2(o, hbas, lbas) with
+            // hbas >= lbas) and mirrors it, so each unordered pair of basis functions is
+            // accumulated once, into that element. As in the former full i x j loop, the
+            // pair contributes only if the lower-index function lbas passes the XCCutoff
+            // screen, and lbas plays the role of phi and hbas that of phi2.
+            for (int i = bfloc_st; i < bfloc_end; ++i) {
                 int ibas = devSim_dft.basf[i];
                 QUICKDouble phi, dphidx, dphidy, dphidz;
 
-                pteval_new(gridx, gridy, gridz, &phi, &dphidx, &dphidy, &dphidz, devSim_dft.primf, devSim_dft.primf_locator, ibas, i);
-                if (abs(phi+dphidx+dphidy+dphidz)> devSim_dft.XCCutoff ) {
-                    for (int j = bfloc_st; j < bfloc_end; j++) {
-                        int jbas = devSim_dft.basf[j];
-                        QUICKDouble phi2, dphidx2, dphidy2, dphidz2;
+                xc_phi_get(gridx, gridy, gridz, bfloc_st, i, ibas, offset, totalThreads, &phi, &dphidx, &dphidy, &dphidz);
+                bool ipass = (abs(phi+dphidx+dphidy+dphidz) > devSim_dft.XCCutoff);
 
-                        pteval_new(gridx, gridy, gridz, &phi2, &dphidx2, &dphidy2, &dphidz2, devSim_dft.primf, devSim_dft.primf_locator, jbas, j);
+                for (int j = i; j < bfloc_end; j++) {
+                    int jbas = devSim_dft.basf[j];
 
-                        QUICKDouble _tmp = (phi * phi2 * dfdr + xdot * (phi*dphidx2 + phi2*dphidx) \
-                                + ydot * (phi*dphidy2 + phi2*dphidy) + zdot * (phi*dphidz2 + phi2*dphidz))*weight;
+                    if (ibas <= jbas && !ipass) continue;
+
+                    QUICKDouble phi2, dphidx2, dphidy2, dphidz2;
+
+                    xc_phi_get(gridx, gridy, gridz, bfloc_st, j, jbas, offset, totalThreads, &phi2, &dphidx2, &dphidy2, &dphidz2);
+
+                    int lbas, hbas;
+                    QUICKDouble pl, dlx, dly, dlz, ph, dhx, dhy, dhz;
+
+                    if (ibas <= jbas) {
+                        lbas = ibas; pl = phi;  dlx = dphidx;  dly = dphidy;  dlz = dphidz;
+                        hbas = jbas; ph = phi2; dhx = dphidx2; dhy = dphidy2; dhz = dphidz2;
+                    } else {
+                        if (!(abs(phi2+dphidx2+dphidy2+dphidz2) > devSim_dft.XCCutoff)) continue;
+                        lbas = jbas; pl = phi2; dlx = dphidx2; dly = dphidy2; dlz = dphidz2;
+                        hbas = ibas; ph = phi;  dhx = dphidx;  dhy = dphidy;  dhz = dphidz;
+                    }
+
+                    QUICKDouble _tmp = (pl * ph * dfdr + xdot * (pl*dhx + ph*dlx) \
+                            + ydot * (pl*dhy + ph*dly) + zdot * (pl*dhz + ph*dlz))*weight;
 
 #if defined(USE_LEGACY_ATOMICS)
-                        GPUATOMICADD(&LOC2(devSim_dft.oULL, jbas, ibas, devSim_dft.nbasis, devSim_dft.nbasis), _tmp, OSCALE);
+                    GPUATOMICADD(&LOC2(devSim_dft.oULL, hbas, lbas, devSim_dft.nbasis, devSim_dft.nbasis), _tmp, OSCALE);
 #else
-                        atomicAdd(&LOC2(devSim_dft.o, jbas, ibas, devSim_dft.nbasis, devSim_dft.nbasis), _tmp);
+                    atomicAdd(&LOC2(devSim_dft.o, hbas, lbas, devSim_dft.nbasis, devSim_dft.nbasis), _tmp);
 #endif
 
 #ifdef OSHELL
-                        QUICKDouble _tmpb = (phi * phi2 * dfdrb + xdotb * (phi*dphidx2 + phi2*dphidx)
-                                + ydotb * (phi*dphidy2 + phi2*dphidy) + zdotb * (phi*dphidz2 + phi2*dphidz))*weight;
+                    QUICKDouble _tmpb = (pl * ph * dfdrb + xdotb * (pl*dhx + ph*dlx)
+                            + ydotb * (pl*dhy + ph*dly) + zdotb * (pl*dhz + ph*dlz))*weight;
 
 #if defined(USE_LEGACY_ATOMICS)
-                        GPUATOMICADD(&LOC2(devSim_dft.obULL, jbas, ibas, devSim_dft.nbasis, devSim_dft.nbasis), _tmpb, OSCALE);
+                    GPUATOMICADD(&LOC2(devSim_dft.obULL, hbas, lbas, devSim_dft.nbasis, devSim_dft.nbasis), _tmpb, OSCALE);
 #else
-                        atomicAdd(&LOC2(devSim_dft.ob, jbas, ibas, devSim_dft.nbasis, devSim_dft.nbasis), _tmpb);
+                    atomicAdd(&LOC2(devSim_dft.ob, hbas, lbas, devSim_dft.nbasis, devSim_dft.nbasis), _tmpb);
 #endif
 #endif
-                    }
                 }
+            }
+        } else if (pt_out != NULL) {
+            for (int c = 0; c < XC_PT_NARRAYS; c++) {
+                pt_out[(QUICKULL) c * devSim_dft.npoints + gid] = 0.0;
             }
         }
     }

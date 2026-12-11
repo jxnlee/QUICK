@@ -82,6 +82,7 @@ void get_ssw(_gpu_type gpu);
 void get_primf_contraf_lists(_gpu_type, unsigned char *, unsigned int *, unsigned int *);
 void getpteval(_gpu_type);
 void getxc(_gpu_type);
+void delete_xc_phi_cache(_gpu_type);
 void getxc_grad(_gpu_type);
 void prune_grid_sswgrad();
 void gpu_delete_sswgrad_vars();

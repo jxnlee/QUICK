@@ -158,6 +158,9 @@ static void reupload_pteval()
 // Delete both device and host pteval data
 //-----------------------------------------------
 static void delete_pteval(bool devOnly) {
+    // scratch buffer of the XC kernels basis function cache
+    delete_xc_phi_cache(gpu);
+
     /*    if(gpu->gpu_sim.prePtevl == true){
 
           if(devOnly){

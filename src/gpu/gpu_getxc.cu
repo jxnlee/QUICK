@@ -116,6 +116,59 @@ __device__ static inline void pteval_new(QUICKDouble gridx, QUICKDouble gridy, Q
 }
 
 
+/*
+   Per-thread basis function cache for the XC density / potential kernels.
+
+   Each grid point needs the value and gradient of every basis function in its
+   bin, but the pair loops of the XC kernels used to re-evaluate them (FP64 exp
+   and pow) for every (i, j) pair, i.e. O(nbf^2) times per point. When
+   devSim_dft.prePtevl is true, devSim_dft.phi points to a global scratch buffer
+   of maxbfpbin * 4 * (total launched threads) doubles: each thread fills its
+   own slice once per grid point and the pair loops read it back. The layout is
+   interleaved by thread, so the loads of a warp are coalesced. When the buffer
+   could not be allocated, the values are computed on the fly as before.
+*/
+#define XC_PHI_CACHE(k, c, tid, nthreads) \
+    devSim_dft.phi[((size_t) (k) * 4 + (c)) * (size_t) (nthreads) + (tid)]
+
+__device__ static inline void xc_phi_cache_fill(QUICKDouble gridx, QUICKDouble gridy, QUICKDouble gridz,
+        int bfloc_st, int bfloc_end, unsigned int tid, unsigned int nthreads)
+{
+    if (devSim_dft.prePtevl) {
+        for (int k = bfloc_st; k < bfloc_end; k++) {
+            QUICKDouble phi, dphidx, dphidy, dphidz;
+            int ibas = devSim_dft.basf[k];
+
+            pteval_new(gridx, gridy, gridz, &phi, &dphidx, &dphidy, &dphidz,
+                    devSim_dft.primf, devSim_dft.primf_locator, ibas, k);
+
+            XC_PHI_CACHE(k - bfloc_st, 0, tid, nthreads) = phi;
+            XC_PHI_CACHE(k - bfloc_st, 1, tid, nthreads) = dphidx;
+            XC_PHI_CACHE(k - bfloc_st, 2, tid, nthreads) = dphidy;
+            XC_PHI_CACHE(k - bfloc_st, 3, tid, nthreads) = dphidz;
+        }
+    }
+}
+
+
+/* value and gradient of the basis function at position k of the bin list
+   (bfloc_st <= k < bfloc_end), from the cache or computed on the fly */
+__device__ static inline void xc_phi_get(QUICKDouble gridx, QUICKDouble gridy, QUICKDouble gridz,
+        int bfloc_st, int k, int ibas, unsigned int tid, unsigned int nthreads,
+        QUICKDouble * const phi, QUICKDouble * const dphidx, QUICKDouble * const dphidy, QUICKDouble * const dphidz)
+{
+    if (devSim_dft.prePtevl) {
+        *phi    = XC_PHI_CACHE(k - bfloc_st, 0, tid, nthreads);
+        *dphidx = XC_PHI_CACHE(k - bfloc_st, 1, tid, nthreads);
+        *dphidy = XC_PHI_CACHE(k - bfloc_st, 2, tid, nthreads);
+        *dphidz = XC_PHI_CACHE(k - bfloc_st, 3, tid, nthreads);
+    } else {
+        pteval_new(gridx, gridy, gridz, phi, dphidx, dphidy, dphidz,
+                devSim_dft.primf, devSim_dft.primf_locator, ibas, k);
+    }
+}
+
+
 /*  Madu Manathunga 09/10/2019
 */
 __device__ static inline QUICKDouble get_unnormalized_weight(QUICKDouble gridx, QUICKDouble gridy, QUICKDouble gridz, int iatm)
@@ -2217,6 +2270,21 @@ __device__ static inline void LD0194(QUICKDouble* x, QUICKDouble* y, QUICKDouble
 }
 
 
+/* per-point arrays written by the getxc kernels in point mode (see gpu_getxc.h);
+   the closed shell kernel leaves the beta coefficients unused */
+#define XC_PT_C0 (0)
+#define XC_PT_CX (1)
+#define XC_PT_CY (2)
+#define XC_PT_CZ (3)
+#define XC_PT_C0B (4)
+#define XC_PT_CXB (5)
+#define XC_PT_CYB (6)
+#define XC_PT_CZB (7)
+#define XC_PT_EXC (8)
+#define XC_PT_AEL (9)
+#define XC_PT_BEL (10)
+#define XC_PT_NARRAYS (11)
+
 #include "gpu_getxc.h"
 #if defined(CEW)
   #include "gpu_cew_quad.h"
@@ -2227,6 +2295,258 @@ __device__ static inline void LD0194(QUICKDouble* x, QUICKDouble* y, QUICKDouble
   #include "gpu_cew_quad.h"
 #endif
 #undef OSHELL
+
+
+/*
+   Atomic-free assembly of the XC Fock matrix, one bin of grid points at a time.
+
+   For a bin with points p and basis functions k (all points of a bin share the
+   same list of basis functions), let
+     A_kp = phi_k(p),
+     B_kp = c0_p phi_k(p) + cx_p dphi_k/dx(p) + cy_p dphi_k/dy(p) + cz_p dphi_k/dz(p),
+     m_kp = 1 if |phi_k + dphi_k/dx + dphi_k/dy + dphi_k/dz| > XCCutoff at p, else 0,
+   with the per-point coefficients c* from the getxc kernel in point mode. The
+   contribution of the bin to the lower triangle element (hbas, lbas), lbas <= hbas, is
+     sum_p m_lp (A_lp B_hp + B_lp A_hp),
+   which is exactly the sum over the bin's points of what the per-point kernel adds
+   to that element (the term is kept only when the lower-index function passes the
+   screen, as there).
+
+   Each block takes whole bins. It evaluates A, B and m once per (point, basis
+   function) into its own slice of a global scratch buffer, then each thread
+   accumulates 4x4 tiles of basis function pairs over the bin's points in
+   registers. Results go to the block's own copy of the Fock matrix with plain
+   loads and stores: a block handles one bin at a time and each matrix element of
+   a bin belongs to a single thread, so there are no races and no atomics. The
+   copies are summed by getxc_fock_reduce_kernel in a fixed order, which also
+   makes the result reproducible from run to run.
+*/
+#define XC_BIN_THREADS (128)
+#define XC_RED_THREADS (256)
+
+template <bool OS>
+__global__ void __launch_bounds__(XC_BIN_THREADS) getxc_bin_kernel(const QUICKDouble * const __restrict__ pt,
+        QUICKDouble * const scratch, const size_t scratch_per_block,
+        QUICKDouble * const Fa, QUICKDouble * const Fb, const size_t F_per_block,
+        const int * const __restrict__ bin_pt)
+{
+    const QUICKULL np = devSim_dft.npoints;
+    const int nbasis = devSim_dft.nbasis;
+    QUICKDouble * const scr = scratch + blockIdx.x * scratch_per_block;
+    QUICKDouble * const Fblk = (Fa != NULL) ? Fa + blockIdx.x * F_per_block : NULL;
+    QUICKDouble * const Fblkb = (OS && Fa != NULL) ? Fb + blockIdx.x * F_per_block : NULL;
+
+    for (int bin = blockIdx.x; bin < devSim_dft.nbins; bin += gridDim.x) {
+        const int pst = bin_pt[bin];
+        const int P = bin_pt[bin + 1] - pst;
+        const int bst = devSim_dft.basf_locator[bin];
+        const int N = devSim_dft.basf_locator[bin + 1] - bst;
+
+        if (P == 0 || N == 0) continue;
+
+        // basis functions padded to a multiple of 4 with zeros, so that tiles need no bounds checks
+        const int Npad = (N + 3) & ~3;
+        const size_t PN = (size_t) P * Npad;
+        QUICKDouble * const sA = scr;
+        QUICKDouble * const sB = scr + PN;
+        QUICKDouble * const sBb = OS ? scr + 2 * PN : NULL;
+        unsigned char * const sM = (unsigned char *) (scr + (OS ? 3 : 2) * PN);
+
+        // 1. basis functions and their contractions with the XC coefficients, once per (point, function)
+        for (size_t w = threadIdx.x; w < PN; w += blockDim.x) {
+            const int p = (int) (w / Npad);
+            const int k = (int) (w - (size_t) p * Npad);
+            QUICKDouble a = 0.0, b = 0.0, bb = 0.0;
+            unsigned char m = 0;
+
+            if (k < N) {
+                const QUICKULL gid = pst + p;
+                const int kk = bst + k;
+                QUICKDouble phi, dphidx, dphidy, dphidz;
+
+                pteval_new(devSim_dft.gridx[gid], devSim_dft.gridy[gid], devSim_dft.gridz[gid],
+                        &phi, &dphidx, &dphidy, &dphidz, devSim_dft.primf, devSim_dft.primf_locator,
+                        devSim_dft.basf[kk], kk);
+
+                a = phi;
+                b = pt[XC_PT_C0 * np + gid] * phi + pt[XC_PT_CX * np + gid] * dphidx
+                    + pt[XC_PT_CY * np + gid] * dphidy + pt[XC_PT_CZ * np + gid] * dphidz;
+                if (OS) {
+                    bb = pt[XC_PT_C0B * np + gid] * phi + pt[XC_PT_CXB * np + gid] * dphidx
+                        + pt[XC_PT_CYB * np + gid] * dphidy + pt[XC_PT_CZB * np + gid] * dphidz;
+                }
+                m = (abs(phi + dphidx + dphidy + dphidz) > devSim_dft.XCCutoff) ? 1 : 0;
+            }
+
+            sA[w] = a;
+            sB[w] = b;
+            if (OS) sBb[w] = bb;
+            sM[w] = m;
+        }
+
+        __syncthreads();
+
+        // 2. 4x4 tiles (I, J), J >= I, of the bin's basis function pairs
+        const int nt = Npad >> 2;
+        const int ntiles = nt * (nt + 1) / 2;
+
+        for (int t = threadIdx.x; t < ntiles; t += blockDim.x) {
+            int I = 0, r = t;
+            while (r >= nt - I) {
+                r -= nt - I;
+                I++;
+            }
+            const int J = I + r;
+
+            QUICKDouble acc[4][4], accb[4][4];
+            for (int a = 0; a < 4; a++) {
+                for (int c = 0; c < 4; c++) {
+                    acc[a][c] = 0.0;
+                    accb[a][c] = 0.0;
+                }
+            }
+
+            for (int p = 0; p < P; p++) {
+                const size_t ro = (size_t) p * Npad + 4 * I;
+                const size_t co = (size_t) p * Npad + 4 * J;
+                const unsigned int mr = *((const unsigned int *) (sM + ro));
+
+                QUICKDouble ra[4], rb[4], rbb[4], ca[4], cb[4], cbb[4];
+                const double2 ra01 = *((const double2 *) (sA + ro)), ra23 = *((const double2 *) (sA + ro + 2));
+                const double2 rb01 = *((const double2 *) (sB + ro)), rb23 = *((const double2 *) (sB + ro + 2));
+                const double2 ca01 = *((const double2 *) (sA + co)), ca23 = *((const double2 *) (sA + co + 2));
+                const double2 cb01 = *((const double2 *) (sB + co)), cb23 = *((const double2 *) (sB + co + 2));
+                ra[0] = ra01.x; ra[1] = ra01.y; ra[2] = ra23.x; ra[3] = ra23.y;
+                rb[0] = rb01.x; rb[1] = rb01.y; rb[2] = rb23.x; rb[3] = rb23.y;
+                ca[0] = ca01.x; ca[1] = ca01.y; ca[2] = ca23.x; ca[3] = ca23.y;
+                cb[0] = cb01.x; cb[1] = cb01.y; cb[2] = cb23.x; cb[3] = cb23.y;
+                if (OS) {
+                    const double2 rbb01 = *((const double2 *) (sBb + ro)), rbb23 = *((const double2 *) (sBb + ro + 2));
+                    const double2 cbb01 = *((const double2 *) (sBb + co)), cbb23 = *((const double2 *) (sBb + co + 2));
+                    rbb[0] = rbb01.x; rbb[1] = rbb01.y; rbb[2] = rbb23.x; rbb[3] = rbb23.y;
+                    cbb[0] = cbb01.x; cbb[1] = cbb01.y; cbb[2] = cbb23.x; cbb[3] = cbb23.y;
+                }
+
+                // rows are the lower-index functions: apply their screening mask
+                for (int a = 0; a < 4; a++) {
+                    if (((mr >> (8 * a)) & 0xffu) == 0) {
+                        ra[a] = 0.0;
+                        rb[a] = 0.0;
+                        rbb[a] = 0.0;
+                    }
+                }
+
+                for (int a = 0; a < 4; a++) {
+                    for (int c = 0; c < 4; c++) {
+                        acc[a][c] += ra[a] * cb[c] + rb[a] * ca[c];
+                        if (OS) accb[a][c] += ra[a] * cbb[c] + rbb[a] * ca[c];
+                    }
+                }
+            }
+
+            for (int a = 0; a < 4; a++) {
+                const int i = 4 * I + a;
+                if (i >= N) break;
+                const int lbas = devSim_dft.basf[bst + i];
+
+                for (int c = 0; c < 4; c++) {
+                    const int j = 4 * J + c;
+                    if (j < i || j >= N) continue;
+                    const int hbas = devSim_dft.basf[bst + j];
+
+                    if (Fa != NULL) {
+                        LOC2(Fblk, hbas, lbas, nbasis, nbasis) += acc[a][c];
+                        if (OS) LOC2(Fblkb, hbas, lbas, nbasis, nbasis) += accb[a][c];
+                    } else {
+                        // no room for the per-block copies (very large basis sets):
+                        // one atomic per (bin, pair) instead of one per (point, pair)
+#if defined(USE_LEGACY_ATOMICS)
+                        GPUATOMICADD(&LOC2(devSim_dft.oULL, hbas, lbas, nbasis, nbasis), acc[a][c], OSCALE);
+                        if (OS) GPUATOMICADD(&LOC2(devSim_dft.obULL, hbas, lbas, nbasis, nbasis), accb[a][c], OSCALE);
+#else
+                        atomicAdd(&LOC2(devSim_dft.o, hbas, lbas, nbasis, nbasis), acc[a][c]);
+                        if (OS) atomicAdd(&LOC2(devSim_dft.ob, hbas, lbas, nbasis, nbasis), accb[a][c]);
+#endif
+                    }
+                }
+            }
+        }
+
+        // the scratch buffer and the Fock copy are reused for the next bin
+        __syncthreads();
+    }
+}
+
+
+/* sum the per-block Fock copies (lower triangle) into o (and ob), in a fixed order */
+template <bool OS>
+__global__ void getxc_fock_reduce_kernel(const QUICKDouble * const __restrict__ Fa,
+        const QUICKDouble * const __restrict__ Fb, const size_t F_per_block, const int ncopies)
+{
+    const int n = devSim_dft.nbasis;
+    const QUICKULL nn = (QUICKULL) n * n;
+
+    for (QUICKULL idx = blockIdx.x * blockDim.x + threadIdx.x; idx < nn; idx += blockDim.x * gridDim.x) {
+        // LOC2(o, h, l) = o[l * n + h]: the host reads the elements with h >= l
+        const int h = (int) (idx % n);
+        const int l = (int) (idx / n);
+        if (h < l) continue;
+
+        QUICKDouble sa = 0.0, sb = 0.0;
+        for (int b = 0; b < ncopies; b++) {
+            sa += Fa[b * F_per_block + idx];
+            if (OS) sb += Fb[b * F_per_block + idx];
+        }
+
+#if defined(USE_LEGACY_ATOMICS)
+        devSim_dft.oULL[idx] += (QUICKULL) llrint(sa * OSCALE);
+        if (OS) devSim_dft.obULL[idx] += (QUICKULL) llrint(sb * OSCALE);
+#else
+        devSim_dft.o[idx] += sa;
+        if (OS) devSim_dft.ob[idx] += sb;
+#endif
+    }
+}
+
+
+/* sum the per-point energy contributions (single block, fixed order) */
+__global__ void __launch_bounds__(XC_RED_THREADS) getxc_energy_reduce_kernel(const QUICKDouble * const __restrict__ pt)
+{
+    __shared__ QUICKDouble red[3][XC_RED_THREADS];
+    const QUICKULL np = devSim_dft.npoints;
+    QUICKDouble e = 0.0, ae = 0.0, be = 0.0;
+
+    for (QUICKULL gid = threadIdx.x; gid < np; gid += blockDim.x) {
+        e  += pt[XC_PT_EXC * np + gid];
+        ae += pt[XC_PT_AEL * np + gid];
+        be += pt[XC_PT_BEL * np + gid];
+    }
+    red[0][threadIdx.x] = e;
+    red[1][threadIdx.x] = ae;
+    red[2][threadIdx.x] = be;
+    __syncthreads();
+
+    for (int s = blockDim.x / 2; s > 0; s >>= 1) {
+        if (threadIdx.x < s) {
+            red[0][threadIdx.x] += red[0][threadIdx.x + s];
+            red[1][threadIdx.x] += red[1][threadIdx.x + s];
+            red[2][threadIdx.x] += red[2][threadIdx.x + s];
+        }
+        __syncthreads();
+    }
+
+    if (threadIdx.x == 0) {
+#if defined(USE_LEGACY_ATOMICS)
+        devSim_dft.DFT_calculated[0].Eelxc += (QUICKULL) llrint(red[0][0] * OSCALE);
+        devSim_dft.DFT_calculated[0].aelec += (QUICKULL) llrint(red[1][0] * OSCALE);
+        devSim_dft.DFT_calculated[0].belec += (QUICKULL) llrint(red[2][0] * OSCALE);
+#else
+        devSim_dft.DFT_calculated[0].Eelxc += red[0][0];
+        devSim_dft.DFT_calculated[0].aelec += red[1][0];
+        devSim_dft.DFT_calculated[0].belec += red[2][0];
+#endif
+    }
+}
 
 
 __global__ void get_pteval_kernel() {
@@ -2699,19 +3019,278 @@ void getpteval(_gpu_type gpu) {
 }
 
 
+//-----------------------------------------------
+// Device scratch buffers of the XC density / potential kernels
+//-----------------------------------------------
+#if defined(HIP) || defined(HIP_MPIV)
+  #define XC_DEV_MALLOC(p, s) hipMalloc((void **) (p), (s))
+  #define XC_DEV_FREE(p) hipFree(p)
+  #define XC_DEV_MEMGETINFO(f, t) hipMemGetInfo((f), (t))
+  #define XC_DEV_MEMSET(p, v, s) hipMemset((p), (v), (s))
+  #define XC_DEV_MEMCPY_H2D(d, h, s) hipMemcpy((d), (h), (s), hipMemcpyHostToDevice)
+  #define XC_DEV_SUCCESS hipSuccess
+  #define XC_DEV_CLEAR_ERROR() (void) hipGetLastError()
+#else
+  #define XC_DEV_MALLOC(p, s) cudaMalloc((void **) (p), (s))
+  #define XC_DEV_FREE(p) cudaFree(p)
+  #define XC_DEV_MEMGETINFO(f, t) cudaMemGetInfo((f), (t))
+  #define XC_DEV_MEMSET(p, v, s) cudaMemset((p), (v), (s))
+  #define XC_DEV_MEMCPY_H2D(d, h, s) cudaMemcpy((d), (h), (s), cudaMemcpyHostToDevice)
+  #define XC_DEV_SUCCESS cudaSuccess
+  #define XC_DEV_CLEAR_ERROR() (void) cudaGetLastError()
+#endif
+
+// basis function cache of the per-point kernels (see xc_phi_cache_fill)
+static QUICKDouble *xc_phi_cache = NULL;
+static size_t xc_phi_cache_len = 0;
+
+// atomic-free path (see getxc_bin_kernel)
+static bool xc_bin_checked = false;     // grid analysed since it was (re)uploaded
+static bool xc_bin_ok = false;          // grid layout suitable for the bin kernel
+static int xc_bin_maxpts = 0;           // most grid points in a bin
+static int xc_bin_maxbf = 0;            // most basis functions in a bin
+static int *xc_bin_pt = NULL;           // first grid point of each bin, nbins + 1 entries
+static QUICKDouble *xc_pt = NULL;       // per-point arrays, XC_PT_NARRAYS * npoints
+static QUICKDouble *xc_bin_scratch = NULL;
+static QUICKDouble *xc_fock = NULL;     // per-block Fock matrix copies (alpha then beta)
+static size_t xc_pt_len = 0, xc_bin_scratch_len = 0, xc_fock_len = 0;
+
+
+static void xc_dev_free(void **p) {
+    if (*p != NULL) XC_DEV_FREE(*p);
+    *p = NULL;
+}
+
+
+// allocate n doubles unless that would leave less than 10% of the device memory free
+static bool xc_dev_alloc(QUICKDouble **p, size_t n) {
+    size_t free_mem = 0, total_mem = 0;
+
+    XC_DEV_MEMGETINFO(&free_mem, &total_mem);
+    if (n * sizeof(QUICKDouble) + total_mem / 10 < free_mem
+            && XC_DEV_MALLOC(p, n * sizeof(QUICKDouble)) == XC_DEV_SUCCESS) {
+        return true;
+    }
+    XC_DEV_CLEAR_ERROR();
+    *p = NULL;
+    return false;
+}
+
+
+// release all XC scratch buffers; called when the DFT grid is deleted
+void delete_xc_phi_cache(_gpu_type gpu) {
+    xc_dev_free((void **) &xc_phi_cache);
+    xc_phi_cache_len = 0;
+    gpu->gpu_sim.phi = NULL;
+    gpu->gpu_sim.prePtevl = false;
+
+    xc_dev_free((void **) &xc_bin_pt);
+    xc_dev_free((void **) &xc_pt);
+    xc_dev_free((void **) &xc_bin_scratch);
+    xc_dev_free((void **) &xc_fock);
+    xc_pt_len = xc_bin_scratch_len = xc_fock_len = 0;
+    xc_bin_checked = false;
+    xc_bin_ok = false;
+}
+
+
+// Make sure the basis function cache fits the current grid and launch configuration
+// and publish it to the kernels. If there is not enough free device memory the
+// kernels evaluate the basis functions on the fly, as before.
+static void prepare_xc_phi_cache(_gpu_type gpu) {
+    int maxbf = 0;
+    for (int b = 0; b < gpu->gpu_xcq->nbins; b++) {
+        int nbf = gpu->gpu_xcq->basf_locator->_hostData[b + 1] - gpu->gpu_xcq->basf_locator->_hostData[b];
+        if (nbf > maxbf) maxbf = nbf;
+    }
+
+    size_t need = (size_t) maxbf * 4 * (size_t) gpu->blocks * (size_t) gpu->xc_threadsPerBlock;
+
+    if (need > xc_phi_cache_len) {
+        xc_dev_free((void **) &xc_phi_cache);
+        xc_phi_cache_len = 0;
+        if (xc_dev_alloc(&xc_phi_cache, need)) xc_phi_cache_len = need;
+    }
+
+    gpu->gpu_sim.phi = xc_phi_cache;
+    gpu->gpu_sim.maxbfpbin = maxbf;
+    gpu->gpu_sim.prePtevl = (xc_phi_cache != NULL && need > 0);
+    upload_sim_to_constant_dft(gpu);
+}
+
+
+// Check once per grid that the bin kernel can be used: the points of every bin
+// must be contiguous and the basis functions of every bin listed in increasing
+// order (so that a bin's row index is always the lower basis function index).
+// Builds the bin -> first point table.
+static void analyse_xc_bins(_gpu_type gpu) {
+    const int np = gpu->gpu_xcq->npoints;
+    const int nbins = gpu->gpu_xcq->nbins;
+    const int * const bl = gpu->gpu_xcq->bin_locator->_hostData;
+    const int * const bfl = gpu->gpu_xcq->basf_locator->_hostData;
+    const int * const basf = gpu->gpu_xcq->basf->_hostData;
+
+    xc_bin_checked = true;
+    xc_bin_ok = false;
+    xc_bin_maxpts = 0;
+    xc_bin_maxbf = 0;
+
+    if (np <= 0 || nbins <= 0) return;
+
+    int *start = new int[nbins + 1];
+    for (int b = 0; b <= nbins; b++) start[b] = -1;
+
+    bool ok = true;
+    for (int i = 0; i < np && ok; i++) {
+        if (bl[i] < 0 || bl[i] >= nbins) ok = false;
+        else if (i == 0 || bl[i] != bl[i - 1]) {
+            // a new bin starts here: it must not have been seen before
+            if (start[bl[i]] != -1 || (i > 0 && bl[i] < bl[i - 1])) ok = false;
+            else start[bl[i]] = i;
+        }
+    }
+    // bins are visited in increasing order; give empty bins an empty range
+    if (ok) {
+        start[nbins] = np;
+        for (int b = nbins - 1; b >= 0; b--) {
+            if (start[b] == -1) start[b] = start[b + 1];
+        }
+        for (int b = 0; b < nbins; b++) {
+            int npts = start[b + 1] - start[b];
+            int nbf = bfl[b + 1] - bfl[b];
+            if (npts > xc_bin_maxpts) xc_bin_maxpts = npts;
+            if (nbf > xc_bin_maxbf) xc_bin_maxbf = nbf;
+            for (int k = bfl[b] + 1; k < bfl[b + 1] && ok; k++) {
+                if (basf[k] <= basf[k - 1]) ok = false;
+            }
+        }
+    }
+
+    if (ok && XC_DEV_MALLOC(&xc_bin_pt, sizeof(int) * (nbins + 1)) == XC_DEV_SUCCESS) {
+        XC_DEV_MEMCPY_H2D(xc_bin_pt, start, sizeof(int) * (nbins + 1));
+        xc_bin_ok = true;
+    } else {
+        XC_DEV_CLEAR_ERROR();
+        xc_bin_pt = NULL;
+    }
+
+    delete[] start;
+}
+
+
+// Allocate the buffers of the atomic-free path; returns the number of blocks
+// (= Fock matrix copies) to launch the bin kernel with, or 0 to use the
+// per-point kernel with atomics instead.
+// For testing, the environment variable QUICK_XC_ATOMICS selects a fallback:
+// 1 = per-point kernel with atomics, 2 = bin kernel without the per-block copies.
+static int prepare_xc_bin(_gpu_type gpu, bool oshell, size_t *scratch_per_block, size_t *F_per_block) {
+    const char *env = getenv("QUICK_XC_ATOMICS");
+    if (env != NULL && env[0] == '1') return 0;
+    const bool no_copies = (env != NULL && env[0] == '2');
+
+    if (!xc_bin_checked) analyse_xc_bins(gpu);
+    if (!xc_bin_ok) return 0;
+
+    const size_t npad = (size_t) ((xc_bin_maxbf + 3) & ~3);
+    const size_t pn = (size_t) xc_bin_maxpts * npad;
+    // A, B (and beta B) as doubles, plus one byte of screening mask, per (point, function);
+    // rounded to 4 doubles to keep each block's slice 32-byte aligned
+    *scratch_per_block = ((oshell ? 3 : 2) * pn + (pn + 7) / 8 + 3) & ~((size_t) 3);
+    *F_per_block = (size_t) gpu->nbasis * gpu->nbasis;
+
+    const size_t pt_need = (size_t) XC_PT_NARRAYS * gpu->gpu_xcq->npoints;
+    if (pt_need > xc_pt_len) {
+        xc_dev_free((void **) &xc_pt);
+        xc_pt_len = 0;
+        if (!xc_dev_alloc(&xc_pt, pt_need)) return 0;
+        xc_pt_len = pt_need;
+    }
+
+    // two blocks per multiprocessor, or one if memory is short
+    for (int nblk = 2 * gpu->blocks; nblk >= gpu->blocks; nblk -= gpu->blocks) {
+        const size_t s_need = nblk * *scratch_per_block;
+        const size_t f_need = nblk * *F_per_block * (oshell ? 2 : 1);
+
+        if (s_need > xc_bin_scratch_len) {
+            xc_dev_free((void **) &xc_bin_scratch);
+            xc_bin_scratch_len = 0;
+            if (!xc_dev_alloc(&xc_bin_scratch, s_need)) continue;
+            xc_bin_scratch_len = s_need;
+        }
+
+        // per-block Fock copies; without them the bin kernel falls back to atomics
+        if (no_copies) {
+            xc_dev_free((void **) &xc_fock);
+            xc_fock_len = 0;
+        } else if (f_need > xc_fock_len) {
+            xc_dev_free((void **) &xc_fock);
+            xc_fock_len = 0;
+            if (xc_dev_alloc(&xc_fock, f_need)) xc_fock_len = f_need;
+        }
+
+        return nblk;
+    }
+
+    return 0;
+}
+
+
 void getxc(_gpu_type gpu) {
 #if defined(DEBUG)
     GPU_TIMER_CREATE();
     GPU_TIMER_START();
 #endif
 
-    if (gpu->gpu_sim.is_oshell == true) {
+    const bool oshell = (gpu->gpu_sim.is_oshell == true);
+    size_t scratch_per_block = 0, F_per_block = 0;
+    const int nblk = prepare_xc_bin(gpu, oshell, &scratch_per_block, &F_per_block);
+
+    prepare_xc_phi_cache(gpu);
+
+    if (oshell) {
         QUICK_SAFE_CALL((get_oshell_density_kernel <<<gpu->blocks, gpu->xc_threadsPerBlock>>> ()));
-        QUICK_SAFE_CALL((oshell_getxc_kernel <<<gpu->blocks, gpu->xc_threadsPerBlock>>> ()));
     } else {
         QUICK_SAFE_CALL((get_cshell_density_kernel <<<gpu->blocks, gpu->xc_threadsPerBlock>>> ()));
-        QUICK_SAFE_CALL((cshell_getxc_kernel <<<gpu->blocks, gpu->xc_threadsPerBlock>>> ()));
     }
+
+    if (nblk > 0) {
+        // atomic-free path: point coefficients, per-bin Fock assembly, reductions
+        const bool copies = (xc_fock != NULL && xc_fock_len >= (size_t) nblk * F_per_block * (oshell ? 2 : 1));
+        QUICKDouble * const Fa = copies ? xc_fock : NULL;
+        QUICKDouble * const Fb = copies ? xc_fock + (size_t) nblk * F_per_block : NULL;
+        if (copies) XC_DEV_MEMSET(xc_fock, 0, sizeof(QUICKDouble) * nblk * F_per_block * (oshell ? 2 : 1));
+        const int nred = (int) (((size_t) gpu->nbasis * gpu->nbasis + XC_RED_THREADS - 1) / XC_RED_THREADS);
+
+        if (oshell) {
+            QUICK_SAFE_CALL((oshell_getxc_kernel <<<gpu->blocks, gpu->xc_threadsPerBlock>>> (xc_pt)));
+            QUICK_SAFE_CALL((getxc_bin_kernel<true> <<<nblk, XC_BIN_THREADS>>>
+                        (xc_pt, xc_bin_scratch, scratch_per_block, Fa, Fb, F_per_block, xc_bin_pt)));
+            if (copies) {
+                QUICK_SAFE_CALL((getxc_fock_reduce_kernel<true> <<<nred, XC_RED_THREADS>>>
+                            (Fa, Fb, F_per_block, nblk)));
+            }
+        } else {
+            QUICK_SAFE_CALL((cshell_getxc_kernel <<<gpu->blocks, gpu->xc_threadsPerBlock>>> (xc_pt)));
+            QUICK_SAFE_CALL((getxc_bin_kernel<false> <<<nblk, XC_BIN_THREADS>>>
+                        (xc_pt, xc_bin_scratch, scratch_per_block, Fa, NULL, F_per_block, xc_bin_pt)));
+            if (copies) {
+                QUICK_SAFE_CALL((getxc_fock_reduce_kernel<false> <<<nred, XC_RED_THREADS>>>
+                            (Fa, NULL, F_per_block, nblk)));
+            }
+        }
+        QUICK_SAFE_CALL((getxc_energy_reduce_kernel <<<1, XC_RED_THREADS>>> (xc_pt)));
+    } else {
+        // fallback: per-point kernel with atomics
+        if (oshell) {
+            QUICK_SAFE_CALL((oshell_getxc_kernel <<<gpu->blocks, gpu->xc_threadsPerBlock>>> (NULL)));
+        } else {
+            QUICK_SAFE_CALL((cshell_getxc_kernel <<<gpu->blocks, gpu->xc_threadsPerBlock>>> (NULL)));
+        }
+    }
+
+    // other kernels (e.g. the XC gradient) do not use the cache
+    gpu->gpu_sim.prePtevl = false;
+    upload_sim_to_constant_dft(gpu);
 
 #if defined(DEBUG)
     GPU_TIMER_STOP();
