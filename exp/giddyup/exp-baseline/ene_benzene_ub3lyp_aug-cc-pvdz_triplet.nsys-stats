@@ -1,0 +1,192 @@
+Generating SQLite file /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite from /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.nsys-rep
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/nvtx_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain NV Tools Extension (NVTX) data.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/osrt_sum.py]... 
+
+ ** OS Runtime Summary (osrt_sum):
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)      Min (ns)      Max (ns)       StdDev (ns)             Name         
+ --------  ---------------  ---------  -------------  -------------  -----------  -------------  ---------------  ----------------------
+     60.2   78,604,287,036      2,872   27,369,180.7   10,061,926.0        1,242    100,122,987     35,494,630.7  poll                  
+     39.7   51,745,558,810         62  834,605,787.3  500,037,971.5  243,072,209  4,000,033,183  1,045,093,349.4  pthread_cond_timedwait
+      0.1      135,725,099      1,272      106,702.1       11,306.5        1,001      8,223,145        380,776.1  ioctl                 
+      0.0        1,020,390         49       20,824.3        3,447.0        1,523        268,608         50,169.8  mmap64                
+      0.0          832,241         21       39,630.5       23,535.0        8,586        270,741         69,263.9  sem_timedwait         
+      0.0          784,411         31       25,303.6        6,042.0        1,142        142,469         39,385.7  mmap                  
+      0.0          427,577         20       21,378.8        4,644.0        1,022        106,110         33,109.7  read                  
+      0.0          384,185          3      128,061.7      114,265.0      111,150        158,770         26,639.8  pthread_join          
+      0.0          298,814          4       74,703.5       68,694.5       57,749        103,676         20,636.7  pthread_create        
+      0.0          284,271         41        6,933.4        6,563.0        1,062         20,088          5,695.6  write                 
+      0.0          213,013         27        7,889.4        3,186.0        1,072        101,712         19,134.5  munmap                
+      0.0           92,986         18        5,165.9        3,256.0        1,022         16,642          4,583.0  fopen                 
+      0.0           82,206         13        6,323.5        2,886.0        1,062         46,829         12,258.4  open                  
+      0.0           61,605          9        6,845.0        3,907.0        1,092         20,759          6,518.8  stat                  
+      0.0           60,690         29        2,092.8        1,322.0        1,011          7,073          1,454.9  open64                
+      0.0           59,191         17        3,481.8        2,344.0        1,162         12,384          2,574.5  fclose                
+      0.0           55,192         22        2,508.7        2,039.0        1,172          6,983          1,626.5  close                 
+      0.0           30,367          1       30,367.0       30,367.0       30,367         30,367              0.0  fgets                 
+      0.0           13,236          6        2,206.0        2,028.5        1,172          4,459          1,195.4  pthread_mutex_trylock 
+      0.0           11,000          2        5,500.0        5,500.0        5,490          5,510             14.1  fread                 
+      0.0           10,329          2        5,164.5        5,164.5        3,196          7,133          2,783.9  socket                
+      0.0            9,958          3        3,319.3        4,328.0        1,182          4,448          1,852.0  pipe2                 
+      0.0            8,977          1        8,977.0        8,977.0        8,977          8,977              0.0  connect               
+      0.0            5,170          1        5,170.0        5,170.0        5,170          5,170              0.0  signal                
+      0.0            4,178          1        4,178.0        4,178.0        4,178          4,178              0.0  pthread_kill          
+      0.0            3,557          2        1,778.5        1,778.5        1,172          2,385            857.7  fwrite                
+      0.0            1,553          1        1,553.0        1,553.0        1,553          1,553              0.0  bind                  
+      0.0            1,533          1        1,533.0        1,533.0        1,533          1,533              0.0  fstat                 
+      0.0            1,042          1        1,042.0        1,042.0        1,042          1,042              0.0  fcntl                 
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)      Med (ns)     Min (ns)     Max (ns)      StdDev (ns)                    Name                  
+ --------  ---------------  ---------  ------------  ------------  ----------  -------------  -------------  ---------------------------------------
+     97.6   26,732,431,112      1,492  17,917,179.0      28,814.0          80  1,688,114,475  166,704,828.5  cudaMemcpy                             
+      1.4      384,229,983      1,791     214,533.8       2,154.0       1,613    337,518,278    8,027,928.1  cudaLaunchKernel                       
+      0.5      123,799,162        160     773,744.8         982.0         501      4,088,529    1,581,551.2  cudaDeviceSynchronize                  
+      0.2       52,114,199          1  52,114,199.0  52,114,199.0  52,114,199     52,114,199            0.0  cudaDeviceReset                        
+      0.1       37,754,550         35   1,078,701.4       4,990.0       4,248     25,919,535    4,697,307.1  cudaMemcpyToSymbol                     
+      0.1       24,659,735         24   1,027,489.0     685,109.0     181,282      6,673,489    1,573,158.7  cuLibraryLoadData                      
+      0.0       12,469,970      1,894       6,583.9       1,122.0         140      1,389,413       45,805.5  cudaFree                               
+      0.0        6,728,336      1,325       5,078.0       1,392.0         100        206,019       14,898.6  cudaMalloc                             
+      0.0        1,482,790        602       2,463.1       1,894.0       1,493         20,970        1,447.2  cuLaunchKernel                         
+      0.0          825,073        602       1,370.6         270.0         140        589,002       24,011.3  cuKernelGetFunction                    
+      0.0          729,916         54      13,517.0      11,106.0       1,954        120,317       15,504.4  cudaMemcpyAsync                        
+      0.0          600,166         65       9,233.3         401.0         170        141,898       30,964.7  cuLibraryGetKernel                     
+      0.0          522,942        161       3,248.1       2,515.0       1,192         48,371        3,937.6  cudaMemsetAsync                        
+      0.0          359,148          1     359,148.0     359,148.0     359,148        359,148            0.0  cudaHostAlloc                          
+      0.0          273,356        594         460.2         260.0         150         76,915        3,156.1  cudaEventCreateWithFlags               
+      0.0          253,482      1,791         141.5         120.0          50          5,110          166.9  cuKernelGetName                        
+      0.0          208,914          1     208,914.0     208,914.0     208,914        208,914            0.0  cudaFreeHost                           
+      0.0          206,289      1,354         152.4         110.0          60          2,705          136.3  cuGetProcAddress_v2                    
+      0.0          141,326        576         245.4         180.0         120          2,034          227.4  cudaEventDestroy                       
+      0.0           64,431         32       2,013.5       1,893.5       1,152          3,697          702.6  cudaStreamSynchronize                  
+      0.0            4,520          4       1,130.0         136.0         130          4,118        1,992.0  cuModuleGetLoadingMode                 
+      0.0            4,128          5         825.6         501.0         461          2,134          732.8  cuInit                                 
+      0.0            3,818          3       1,272.7         571.0         561          2,686        1,224.0  cudaGetDeviceProperties_v12000         
+      0.0            1,503          1       1,503.0       1,503.0       1,503          1,503            0.0  cuCtxSynchronize                       
+      0.0              852          3         284.0         211.0         170            471          163.2  cudaGetDriverEntryPointByVersion_v12050
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+
+ Time (%)  Total Time (ns)  Instances     Avg (ns)         Med (ns)        Min (ns)       Max (ns)     StdDev (ns)                                                  Name                                                
+ --------  ---------------  ---------  ---------------  ---------------  -------------  -------------  -----------  ----------------------------------------------------------------------------------------------------
+     74.6   20,283,603,748         15  1,352,240,249.9  1,352,252,305.0  1,352,167,803  1,352,279,188     35,027.7  oshell_getxc_kernel()                                                                               
+     18.5    5,036,759,198         15    335,783,946.5    335,784,149.0    335,758,632    335,813,998     14,417.0  get_oshell_density_kernel()                                                                         
+      4.0    1,074,977,715         15     71,665,181.0     72,430,023.0     58,618,065     78,177,132  4,910,439.3  get_oshell_eri_kernel_spd()                                                                         
+      2.4      650,288,346         15     43,352,556.4     43,280,597.0     36,259,575     50,133,235  3,859,932.5  get_oshell_eri_kernel_sp()                                                                          
+      0.2       53,333,603         32      1,666,675.1      1,662,912.0      1,662,050      1,727,010     14,868.1  void sytrd4_cta<sytrd_params<double, (int)16, (int)32, (int)128, (int)32, (int)0, (int)1, (int)2>, …
+      0.1       29,172,949         96        303,884.9        300,288.0        293,472        327,136      9,278.6  void sytrd4_gpu<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)1, (int)1, (int)2>>(i…
+      0.1       14,519,244        460         31,563.6         43,008.0          4,640         45,120     14,352.6  void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x32_16x5_nn_align1>(T1::Params)                
+      0.0        8,979,721         32        280,616.3        282,288.5        241,408        290,240     10,394.1  void laed2_par<stedc_params_<double2, double, (int)8, (int)256, (int)256>>(int, int, int, int *, T1…
+      0.0        6,249,314         32        195,291.1        199,744.0        144,160        256,256     34,754.9  void laed4_par<stedc_params_<double2, double, (int)8, (int)256, (int)256>>(int, int, int, int *, T1…
+      0.0        4,776,738        111         43,033.7         43,040.0         42,816         43,168         53.7  void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x32_16x5_tn_align1>(T1::Params)                
+      0.0        4,092,735          1      4,092,735.0      4,092,735.0      4,092,735      4,092,735          0.0  get_ssw_kernel()                                                                                    
+      0.0        3,862,691         32        120,709.1        121,376.0        110,336        121,600      2,673.1  void laed2_par<stedc_params_<double2, double, (int)8, (int)128, (int)256>>(int, int, int, int *, T1…
+      0.0        3,461,283         32        108,165.1        107,568.0        101,153        116,416      3,964.1  void steqr_ker<stedc_params_<double2, double, (int)8, (int)16, (int)128>, double, (int)0>(long, T1:…
+      0.0        3,454,593         32        107,956.0        105,488.0         84,128        162,560     18,366.6  void laed4_par<stedc_params_<double2, double, (int)8, (int)128, (int)256>>(int, int, int, int *, T1…
+      0.0        2,975,551          1      2,975,551.0      2,975,551.0      2,975,551      2,975,551          0.0  get_primf_contraf_lists_kernel(unsigned char *, unsigned int *, unsigned int *)                     
+      0.0        2,486,496         32         77,703.0         77,680.0         69,184         89,376      5,400.1  void laed4_par<stedc_params_<double2, double, (int)8, (int)64, (int)256>>(int, int, int, int *, T1:…
+      0.0        2,221,729         32         69,429.0         67,968.0         62,528         80,288      4,680.8  void laed4_par<stedc_params_<double2, double, (int)8, (int)32, (int)256>>(int, int, int, int *, T1:…
+      0.0        2,082,176         32         65,068.0         64,448.0         56,352         78,784      5,042.1  void laed4_par<stedc_params_<double2, double, (int)8, (int)16, (int)256>>(int, int, int, int *, T1:…
+      0.0        1,971,745         32         61,617.0         61,664.0         60,576         61,888        245.1  void laed2_par<stedc_params_<double2, double, (int)8, (int)64, (int)256>>(int, int, int, int *, T1:…
+      0.0        1,562,880         64         24,420.0         24,416.0         24,288         24,544         71.1  void larft_T_64_batch<double>(int, T1 *, int, long, const T1 *, long)                               
+      0.0        1,480,994         96         15,427.0         15,424.0         15,360         15,488         32.5  void syherk_kernel_ldgsts<int, double, (int)32, (int)16, (int)3, (int)32, (int)8, (int)32, (int)8, …
+      0.0          982,209         32         30,694.0         30,720.0         30,432         30,784         61.6  void laed2_par<stedc_params_<double2, double, (int)8, (int)32, (int)256>>(int, int, int, int *, T1:…
+      0.0          512,737         32         16,023.0         16,016.5         15,904         16,128         48.2  void laed2_par<stedc_params_<double2, double, (int)8, (int)16, (int)256>>(int, int, int, int *, T1:…
+      0.0          490,304         32         15,322.0         15,392.0         13,568         15,776        471.5  void laed3_epi1<stedc_params_<double2, double, (int)8, (int)256, (int)256>>(int, int, int, int *, T…
+      0.0          463,648          1        463,648.0        463,648.0        463,648        463,648          0.0  getOEI_kernel()                                                                                     
+      0.0          360,096         32         11,253.0         11,280.0          9,824         11,968        407.0  void laed3_epi2<stedc_params_<double2, double, (int)8, (int)256, (int)256>>(int, int, int, int *, T…
+      0.0          330,401         32         10,325.0         10,304.0         10,176         10,592         81.1  void laed3_epi1<stedc_params_<double2, double, (int)8, (int)128, (int)256>>(int, int, int, int *, T…
+      0.0          280,256         31          9,040.5          7,904.0          7,840         43,040      6,310.2  void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x32_16x5_nt_align1>(T1::Params)                
+      0.0          235,968         32          7,374.0          7,456.0          6,048          7,616        341.8  void laed3_epi2<stedc_params_<double2, double, (int)8, (int)128, (int)256>>(int, int, int, int *, T…
+      0.0          174,626        160          1,091.4          1,056.0            992          1,312         75.8  void laed2_copy<double2, double, (int)256>(int, int, T2 *, int, int *, int *, T2 *, int, int)       
+      0.0          166,624         32          5,207.0          5,200.0          5,152          5,472         51.6  void scale_max<double, (int)32, (int)32, (int)1>(long, long, T1 *, T1 *, T1 *, int *)               
+      0.0          133,792         32          4,181.0          4,128.0          4,064          4,832        173.9  void laed3_epi2<stedc_params_<double2, double, (int)8, (int)64, (int)256>>(int, int, int, int *, T1…
+      0.0          114,720         32          3,585.0          3,680.0          2,784          3,808        294.9  void laed3_epi2<stedc_params_<double2, double, (int)8, (int)32, (int)256>>(int, int, int, int *, T1…
+      0.0           75,552         32          2,361.0          2,320.0          2,304          3,040        166.7  void laed3_epi2<stedc_params_<double2, double, (int)8, (int)16, (int)256>>(int, int, int, int *, T1…
+      0.0           73,824         32          2,307.0          2,080.0          2,048          5,568        851.4  void laed3_epi1<stedc_params_<double2, double, (int)8, (int)64, (int)256>>(int, int, int, int *, T1…
+      0.0           73,056         32          2,283.0          2,272.0          2,240          2,336         20.9  void lansy_M_stage1<double, double, (int)8>(long, const T1 *, unsigned long, T2 *, int)             
+      0.0           67,712         96            705.3            704.0            672            992         39.9  copy_info_kernel(int, int *)                                                                        
+      0.0           66,848         32          2,089.0          2,080.0          2,080          2,176         23.3  void epilogue<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (i…
+      0.0           64,544         64          1,008.5          1,008.0            896          1,120         85.5  void transpose<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (…
+      0.0           60,640         32          1,895.0          1,824.0          1,792          3,040        292.5  void laed3_epi1<stedc_params_<double2, double, (int)8, (int)32, (int)256>>(int, int, int, int *, T1…
+      0.0           54,496         32          1,703.0          1,696.0          1,664          1,760         21.1  void laed3_epi1<stedc_params_<double2, double, (int)8, (int)16, (int)256>>(int, int, int, int *, T1…
+      0.0           54,368         64            849.5            864.0            832            896         18.0  void setup_vhat_l_kernel<double, (int)16>(long, long, const T1 *, long, long, T1 *, long, long)     
+      0.0           53,568         32          1,674.0          1,664.0          1,632          1,696         19.0  void lansy_M_stage2<double, (int)8>(long, T1 *)                                                     
+      0.0           40,288         32          1,259.0          1,248.0          1,216          1,312         22.4  void transpose<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (…
+      0.0           39,360         32          1,230.0          1,120.0          1,024          1,472        141.9  void hermitianize_matrix_using_upper_triangular_part<double, (long)256>(long, T1 *, long)           
+      0.0           37,664         32          1,177.0          1,184.0          1,152          1,248         22.6  void merge_ker<double, double, (int)128, (int)0, (int)1>(long, long, T2 *, T2 *, long, int *, T2 *,…
+      0.0           32,384         32          1,012.0          1,024.0            992          1,024         15.7  void merge_ker<double, double, (int)128, (int)1, (int)1>(long, long, T2 *, T2 *, long, int *, T2 *,…
+      0.0           31,232         32            976.0            960.0            864          1,184        101.2  void scale_max<double, (int)32, (int)128, (int)0>(long, long, T1 *, T1 *, T1 *, int *)              
+      0.0           28,832         32            901.0            896.0            864            928         16.5  void lacpy_kernel<double, double, (int)5, (int)3>(long, long, const T1 *, long, long, T2 *, long, l…
+      0.0           22,720         32            710.0            704.0            672            736         15.1  xx_set_info_ker(int, int *, int)                                                                    
+      0.0           21,696         32            678.0            672.0            672            704         12.7  void zero_lower_kernel<double, (int)5, (int)3>(int, int, T1 *, long, long)                          
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)   StdDev (ns)           Operation          
+ --------  ---------------  -----  --------  --------  --------  ---------  -----------  ----------------------------
+     57.9       10,336,713  1,117   9,254.0  11,456.0       224    257,376      8,434.9  [CUDA memcpy Host-to-Device]
+     26.3        4,689,667    463  10,128.9  10,336.0       416    303,168     14,541.1  [CUDA memcpy Device-to-Host]
+     15.9        2,833,824    161  17,601.4     736.0       256  1,322,048    145,262.8  [CUDA memset]               
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/cuda_gpu_mem_size_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Size) (cuda_gpu_mem_size_sum):
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)   StdDev (MB)           Operation          
+ ----------  -----  --------  --------  --------  ---------  -----------  ----------------------------
+  2,448.327    161    15.207     0.000     0.000  1,213.858      134.854  [CUDA memset]               
+    320.693  1,117     0.287     0.326     0.000      5.358        0.193  [CUDA memcpy Host-to-Device]
+    130.241    463     0.281     0.326     0.000      5.358        0.269  [CUDA memcpy Device-to-Host]
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/openmp_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain OpenMP event data.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/opengl_khr_range_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain KHR Extension (KHR_DEBUG) data.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/opengl_khr_gpu_range_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain GPU KHR Extension (KHR_DEBUG) data.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/vulkan_marker_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain Vulkan Debug Extension (Vulkan Debug Util) data.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/vulkan_gpu_marker_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain GPU Vulkan Debug Extension (GPU Vulkan Debug markers) data.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/dx11_pix_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain DX11 CPU debug markers.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/dx12_gpu_marker_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain DX12 GPU debug markers.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/dx12_pix_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain DX12 CPU debug markers.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/wddm_queue_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain WDDM context data.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/um_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain CUDA Unified Memory CPU page faults data.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/um_total_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain CUDA Unified Memory CPU page faults data.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/um_cpu_page_faults_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain CUDA Unified Memory CPU page faults data.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/openacc_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain OpenACC event data.
+
+Processing [/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite] with [/usr/local/cuda-13.2.0/nsight-systems-2025.6.3/host-linux-x64/reports/syscall_sum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_5080/exp-baseline/ene_benzene_ub3lyp_aug-cc-pvdz_triplet.sqlite does not contain syscall data.
+
