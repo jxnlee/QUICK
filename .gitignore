@@ -7,6 +7,8 @@ test/runs/
 src/config.h
 debug.*
 *.out
+# keep QUICK outputs of the exp/ profiling runs
+!exp/**/*.out
 *.a
 *.so
 *.o
