@@ -1,6 +1,9 @@
-date:      2026-12-21T14:35:37-0800
+date:      2026-12-21T15:00:50-0800
 host:      chinotto
 gpu:       NVIDIA GeForce RTX 2080 Ti (cc 7.5, index 0)
+all gpus:  0, NVIDIA GeForce RTX 2080 Ti, 7.5
+all gpus:  1, NVIDIA GeForce RTX 2080 Ti, 7.5
+all gpus:  2, NVIDIA TITAN V, 7.0
 driver:    525.85.12
 cuda:      12.0
 arch:      turing

@@ -1,0 +1,159 @@
+Generating SQLite file /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite from /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.nsys-rep
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/nvtxsum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain NV Tools Extension (NVTX) data.
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/osrtsum.py]... 
+
+ ** OS Runtime Summary (osrtsum):
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)      Min (ns)     Max (ns)    StdDev (ns)            Name         
+ --------  ---------------  ---------  -------------  -------------  -----------  -----------  ------------  ----------------------
+     48.4    2,877,134,005         62   46,405,387.2   32,128,622.5        1,364  100,951,757  46,164,631.2  poll                  
+     46.6    2,774,449,685          6  462,408,280.8  500,119,460.0  273,111,227  500,871,416  92,736,730.0  pthread_cond_timedwait
+      4.6      276,068,882      1,972      139,994.4       47,270.0        1,092   25,352,798     756,135.8  ioctl                 
+      0.1        6,410,042         65       98,616.0       15,501.0        8,922    1,822,767     305,134.2  mmap64                
+      0.1        4,194,556         40      104,863.9       10,619.5        2,531      616,339     186,298.0  mmap                  
+      0.1        3,061,198         22      139,145.4       90,181.5       35,549    1,286,605     258,014.8  sem_timedwait         
+      0.0        2,723,258          5      544,651.6      613,795.0      155,792      731,140     223,539.1  pthread_create        
+      0.0        1,281,893          2      640,946.5      640,946.5      584,862      697,031      79,315.5  pthread_join          
+      0.0          658,775         57       11,557.5       11,011.0        3,367       25,020       3,923.8  open64                
+      0.0          546,492         31       17,628.8        5,108.0        1,756      357,763      63,300.2  munmap                
+      0.0          355,571         52        6,837.9        4,781.0        1,458       26,271       6,112.2  write                 
+      0.0          310,682         34        9,137.7        9,842.0        1,542       20,166       3,825.7  fopen                 
+      0.0          301,111         28       10,754.0        7,824.0        3,588       36,933       8,884.3  fclose                
+      0.0          215,073         90        2,389.7        2,046.5        1,000        5,409       1,036.4  read                  
+      0.0          129,981         15        8,665.4        6,981.0        2,831       26,629       6,337.0  open                  
+      0.0           67,787          1       67,787.0       67,787.0       67,787       67,787           0.0  fgets                 
+      0.0           38,130          1       38,130.0       38,130.0       38,130       38,130           0.0  fread                 
+      0.0           29,069         25        1,162.8        1,126.0        1,006        1,646         156.5  fcntl                 
+      0.0           20,411          5        4,082.2        4,074.0        3,366        5,110         677.1  mprotect              
+      0.0           15,282          1       15,282.0       15,282.0       15,282       15,282           0.0  connect               
+      0.0           14,858          2        7,429.0        7,429.0        3,367       11,491       5,744.5  socket                
+      0.0           13,747          2        6,873.5        6,873.5        5,286        8,461       2,245.1  pthread_mutex_trylock 
+      0.0            5,920          1        5,920.0        5,920.0        5,920        5,920           0.0  pipe2                 
+      0.0            3,804          1        3,804.0        3,804.0        3,804        3,804           0.0  pthread_cond_signal   
+      0.0            3,453          1        3,453.0        3,453.0        3,453        3,453           0.0  pthread_kill          
+      0.0            3,452          3        1,150.7        1,012.0        1,000        1,440         250.6  dup                   
+      0.0            2,615          1        2,615.0        2,615.0        2,615        2,615           0.0  signal                
+      0.0            2,119          1        2,119.0        2,119.0        2,119        2,119           0.0  bind                  
+      0.0            1,497          1        1,497.0        1,497.0        1,497        1,497           0.0  listen                
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/cudaapisum.py]... 
+
+ ** CUDA API Summary (cudaapisum):
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)      Min (ns)     Max (ns)    StdDev (ns)                      Name                     
+ --------  ---------------  ---------  -------------  -------------  -----------  -----------  -----------  ---------------------------------------------
+     71.5    1,343,992,502      1,187    1,132,259.9       43,232.0        4,984   37,558,260  3,331,070.7  cuLibraryLoadData                            
+     23.0      431,882,029          1  431,882,029.0  431,882,029.0  431,882,029  431,882,029          0.0  cudaDeviceReset                              
+      2.4       44,262,227        796       55,605.8        3,151.5          445   18,842,369    723,638.3  cudaFree                                     
+      1.0       19,669,099         33      596,033.3       11,430.0        4,501   19,303,772  3,358,370.6  cudaStreamCreateWithFlags                    
+      0.7       13,854,402        567       24,434.6        4,323.0        2,996    2,001,381    138,008.6  cudaMalloc                                   
+      0.6       11,366,484        536       21,206.1        6,095.0        4,207      736,863     89,922.7  cudaMemcpy                                   
+      0.2        4,054,136        187       21,679.9        1,328.0        1,068      369,960     81,016.7  cudaDeviceSynchronize                        
+      0.2        4,015,170        347       11,571.1        5,332.0        3,855    1,602,287     85,770.7  cudaLaunchKernel                             
+      0.2        3,542,305         13      272,485.0        7,308.0        6,984    3,423,486    946,781.7  cudaMemcpyToSymbol                           
+      0.0          846,636          3      282,212.0      279,769.0      244,860      322,007     38,631.5  cudaGetDeviceProperties_v2_v12000            
+      0.0          547,238        810          675.6          565.0          501        9,905        533.8  cudaEventCreateWithFlags                     
+      0.0          429,809        825          521.0          474.0          429        5,083        253.3  cudaEventDestroy                             
+      0.0          414,683      1,149          360.9          311.0          138        2,126        208.2  cuGetProcAddress_v2                          
+      0.0          272,683         24       11,361.8        5,959.0        5,065      123,197     23,930.2  cudaMemsetAsync                              
+      0.0          200,741         11       18,249.2       14,995.0       14,226       51,034     10,890.1  cudaMemcpyAsync                              
+      0.0          157,239         33        4,764.8        4,223.0        3,718        9,990      1,231.4  cudaStreamDestroy                            
+      0.0           41,661         33        1,262.5          998.0          842        6,545      1,085.3  cudaEventCreate                              
+      0.0           29,694         11        2,699.5        2,400.0        2,184        5,743      1,021.5  cudaStreamSynchronize                        
+      0.0            7,350          8          918.8          551.0          469        1,927        620.6  cudaOccupancyMaxActiveBlocksPerMultiprocessor
+      0.0            4,386          3        1,462.0        1,533.0        1,314        1,539        128.2  cuInit                                       
+      0.0            3,094          1        3,094.0        3,094.0        3,094        3,094          0.0  cuCtxSynchronize                             
+      0.0            2,913          4          728.3          340.5          201        2,031        876.5  cuModuleGetLoadingMode                       
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/gpukernsum.py]... 
+
+ ** CUDA GPU Kernel Summary (gpukernsum):
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)     GridXYZ         BlockXYZ                                                     Name                                                
+ --------  ---------------  ---------  ---------  ---------  --------  --------  -----------  --------------  --------------  ----------------------------------------------------------------------------------------------------
+     54.0        6,965,783         10  696,578.3  692,069.5   681,188   725,447     16,935.4    68    1    1   256    1    1  get2e_kernel_sp()                                                                                   
+     12.7        1,634,200         11  148,563.6  148,552.0   148,552   148,648         29.6     1    1    1   512    1    1  void sytrd4_cta<sytrd_params<double, (int)16, (int)32, (int)32, (int)32, (int)0, (int)1, (int)2>, (…
+      9.9        1,279,937         11  116,357.9  116,774.0    93,061   126,759      9,537.6     2    1    1     8    1    1  void steqr_ker<stedc_params_<double, (int)8, (int)16>, double, (int)0>(int, T1::data_type *, T1::da…
+      7.1          914,772         11   83,161.1   85,253.0    68,164    85,701      5,400.8    16    1    1    16    1    1  void laed4_par<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::d…
+      3.5          455,169         75    6,068.9    6,080.0     5,760     6,849        255.0     1    2    1   128    1    1  void gemmSN_NN_kernel<double, (int)128, (int)2, (int)4, (int)8, (int)7, (int)4, (bool)0, cublasGemv…
+      2.9          370,069         20   18,503.5   18,624.5    18,241    19,106        244.8     2    1    1   128    1    1  void gemmSN_TN_kernel<double, (int)128, (int)16, (int)2, (int)4, (int)14, (int)15, (bool)0, cublasG…
+      2.0          256,239         11   23,294.5   23,490.0    21,153    23,553        710.6     1    1    1    16    1    1  void laed2_par<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::d…
+      1.8          232,013         11   21,092.1   19,970.0    19,906    32,225      3,692.8     1    1    1    64    1    1  volta_dgemm_64x64_nt                                                                                
+      1.0          126,277         11   11,479.7   11,456.0    11,424    11,681         69.0     1    1    1    16   16    1  void ormql_cta_kernel<double, (int)4, (int)1>(int, int, int, const T1 *, unsigned long, const T1 *,…
+      0.8          101,542          1  101,542.0  101,542.0   101,542   101,542          0.0    68    1    1   256    1    1  getOEI_kernel()                                                                                     
+      0.5           69,955         33    2,119.8    2,080.0     2,048     2,528        105.5     1    1    1     1    1    1  copy_info_kernel(int, int *)                                                                        
+      0.5           69,347         11    6,304.3    6,305.0     6,112     6,432         77.2    16    1    1    16    1    1  void laed3_epi2<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, int,…
+      0.3           44,099         11    4,009.0    3,937.0     3,904     4,320        142.3    13    1    1   256    1    1  void lansy_M_stage1<double, double, (int)8>(int, const T1 *, unsigned long, T2 *, int)              
+      0.3           43,714         11    3,974.0    3,968.0     3,936     4,096         49.2     1    1    1   256    1    1  void lansy_M_stage2<double, (int)8>(int, T1 *)                                                      
+      0.3           43,491         11    3,953.7    3,936.0     3,904     4,160         70.6    17    1    1    16    1    1  void laed3_epi1<stedc_params_<double, (int)8, (int)16>>(int, int, int, int *, T1::data_type *, T1::…
+      0.3           41,953         11    3,813.9    3,808.0     3,776     3,936         44.8     1    1    1   128    1    1  void epilogue<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (i…
+      0.3           41,891         11    3,808.3    3,744.0     3,713     4,288        164.3     1    1    1    32    1    1  void scale_max<double, (int)32, (int)32, (int)1>(int, int, T1 *, T1 *, T1 *, int *)                 
+      0.3           35,330         10    3,533.0    3,360.0     3,360     5,056        535.2    68    1    1   256    1    1  get2e_kernel_spd()                                                                                  
+      0.2           31,618         11    2,874.4    2,880.0     2,848     2,913         24.2     2    1    1   128    1    1  void laed2_copy<double, (int)128>(int, int, T1 *, int, int *, int *, T1 *, int)                     
+      0.2           31,043         11    2,822.1    2,817.0     2,784     2,880         31.5     2    1    1   128    1    1  void merge_ker<double, double, (int)128, (int)0, (int)0, (int)1>(int, int, T2 *, T2 *, int, int *, …
+      0.2           29,217         11    2,656.1    2,656.0     2,623     2,752         37.9     1    1    1   128    1    1  void scale_max<double, (int)32, (int)128, (int)0>(int, int, T1 *, T1 *, T1 *, int *)                
+      0.2           27,587         11    2,507.9    2,497.0     2,495     2,560         21.4     2    1    1   128    1    1  void merge_ker<double, double, (int)128, (int)1, (int)0, (int)1>(int, int, T2 *, T2 *, int, int *, …
+      0.2           25,985         11    2,362.3    2,368.0     2,335     2,401         24.2     1    2    1    32    8    1  void lacpy_kernel<double, double, (int)5, (int)3>(int, int, const T1 *, unsigned long, T2 *, unsign…
+      0.2           23,009         11    2,091.7    2,080.0     2,048     2,144         25.8     1    1    1     1    1    1  xx_set_info_ker(int, int *)                                                                         
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/gpumemtimesum.py]... 
+
+ ** GPU MemOps Summary (by Time) (gpumemtimesum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)   Med (ns)  Min (ns)  Max (ns)   StdDev (ns)      Operation     
+ --------  ---------------  -----  ---------  --------  --------  ---------  -----------  ------------------
+     86.3        3,402,613     24  141,775.5     896.5       896  1,691,514    477,229.8  [CUDA memset]     
+      9.6          376,711    410      918.8     896.0       800      1,472         62.1  [CUDA memcpy HtoD]
+      4.1          161,865    150    1,079.1   1,056.0       991      1,408         72.3  [CUDA memcpy DtoH]
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/gpumemsizesum.py]... 
+
+ ** GPU MemOps Summary (by Size) (gpumemsizesum):
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)      Operation     
+ ----------  -----  --------  --------  --------  --------  -----------  ------------------
+  1,965.323     24    81.888     0.001     0.001   982.647      277.430  [CUDA memset]     
+      0.499    410     0.001     0.001     0.000     0.005        0.000  [CUDA memcpy HtoD]
+      0.174    150     0.001     0.001     0.000     0.001        0.000  [CUDA memcpy DtoH]
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/openmpevtsum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain OpenMP event data.
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/khrdebugsum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain KHR Extension (KHR_DEBUG) data.
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/khrdebuggpusum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain GPU KHR Extension (KHR_DEBUG) data.
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/vulkanmarkerssum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain Vulkan Debug Extension (Vulkan Debug Util) data.
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/vulkangpumarkersum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain GPU Vulkan Debug Extension (GPU Vulkan Debug markers) data.
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/dx11pixsum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain DX11 CPU debug markers.
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/dx12gpumarkersum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain DX12 GPU debug markers.
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/dx12pixsum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain DX12 CPU debug markers.
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/wddmqueuesdetails.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain WDDM context data.
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/unifiedmemory.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain CUDA Unified Memory CPU page faults data.
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/unifiedmemorytotals.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain CUDA Unified Memory CPU page faults data.
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/umcpupagefaults.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain CUDA Unified Memory CPU page faults data.
+
+Processing [/scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite] with [/usr/local/cuda-12.0/nsight-systems-2022.4.2/host-linux-x64/reports/openaccsum.py]... 
+SKIPPED: /scratch/jsl019/QUICK/exp/chinotto/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain OpenACC event data.
+

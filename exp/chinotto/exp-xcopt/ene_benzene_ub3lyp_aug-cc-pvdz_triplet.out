@@ -40,19 +40,19 @@
 | If you have any comments or queries, please reach out to us on GitHub issues or discussion sections:     
 | https://github.com/merzlab/QUICK.                                                                        
 |                                                                                                          
-| TASK STARTS ON: Mon Dec 21 14:42:46 2026
+| TASK STARTS ON: Mon Dec 21 15:03:02 2026
 | INPUT FILE :    ene_benzene_ub3lyp_aug-cc-pvdz_triplet.in
 | OUTPUT FILE:    ene_benzene_ub3lyp_aug-cc-pvdz_triplet.out
 | BASIS SET PATH: /scratch/jsl019/QUICK/.exp-work/install-exp-xcopt/basis
 
 |------------ GPU INFORMATION ---------------
-| CUDA ENABLED DEVICE         :        3
+| CUDA ENABLED DEVICE         :        1
 | CUDA DEVICE IN USE          :        0
-| CUDA DEVICE NAME            : NVIDIA TITAN V
-| CUDA DEVICE PM              :       80
-| CUDA DEVICE CORE FREQ(GHZ)  :     1.46
-| CUDA DEVICE MEMORY SIZE (MB):    12057
-| SUPPORTING CUDA VERSION     :      7.0
+| CUDA DEVICE NAME            : NVIDIA GeForce RTX 2080 Ti
+| CUDA DEVICE PM              :       68
+| CUDA DEVICE CORE FREQ(GHZ)  :     1.54
+| CUDA DEVICE MEMORY SIZE (MB):    11011
+| SUPPORTING CUDA VERSION     :      7.5
 |--------------------------------------------
 
  @ Read Job And Atom
@@ -161,3 +161,102 @@
 
  @ End Reading Molecular Information 
 
+
+ @ Begin XC Quadrature Formation
+
+ OCTAGO: OCTree Algorithm for Grid Operations 
+   PRUNING CUTOFF       = 0.100E-09
+   INITIAL GRID POINTS  =       45408
+|   FINAL GRID POINTS    =       31354
+|   SIGNIFICANT NUMBER OF BASIS FUNCTIONS     =       97899
+|   SIGNIFICANT NUMBER OF PRIMITIVE FUNCTIONS =      103898
+
+ @ End XC Quadrature Formation
+
+
+ @ Begin Energy Calculation
+
+| Number of total basis functions:    204
+| Number of linearly independent basis functions:    200
+| condition number of overlap matrix:    1.113E+07
+| Smallest eigenvalue of overlap matrix:    1.973E-06
+
+                                         USCF ENERGY
+| ------------------------------------------------------------------------------------------------------------------------
+| NCYC       ENERGY         DELTA_E      SCF_TIME  DII_CYC   DII_TIME   O_TIME  DIAG_TIME    MAX_ERR    RMS_CHG    MAX_CHG
+| ------------------------------------------------------------------------------------------------------------------------
+|  1   -234.044261285      ------         0.436     1        0.03      0.41      0.01    0.2144E+01  0.2588E-01  0.5488E+00
+|  2   -231.998920475  -.204534E+01       0.403     2        0.03      0.38      0.01    0.1400E+00  0.1253E-01  0.4126E+00
+|  3   -231.977007504  -.219130E-01       0.401     3        0.03      0.37      0.01    0.1534E+00  0.3373E-02  0.1066E+00
+|   ***  Level shifting applied to alpha ( HOMO-LUMO gap =  0.014 au ) ***
+|   ***  Level shifting applied to beta ( HOMO-LUMO gap =  0.048 au ) ***
+|  4   -232.109035397  0.132028E+00       0.397     4        0.03      0.37      0.01    0.2354E-01  0.2326E-02  0.8436E-01
+|  5   -232.114179513  0.514412E-02       0.395     5        0.03      0.37      0.01    0.3435E-02  0.3672E-03  0.1561E-01
+|  6   -232.114463219  0.283705E-03       0.389     6        0.03      0.36      0.01    0.8295E-03  0.1106E-03  0.4313E-02
+|  7   -232.114499116  0.358969E-04       0.380     7        0.03      0.35      0.01    0.5810E-03  0.6994E-04  0.2482E-02
+|  8   -232.114517599  0.184838E-04       0.379     8        0.03      0.35      0.01    0.3296E-03  0.6310E-04  0.1318E-02
+|  9   -232.114529096  0.114967E-04       0.375     9        0.03      0.35      0.01    0.3192E-03  0.5282E-04  0.1077E-02
+| 10   -232.114537310  0.821403E-05       0.378    10        0.03      0.35      0.01    0.2790E-03  0.1282E-03  0.2604E-02
+| 11   -232.114551460  0.141499E-04       0.380     1        0.03      0.35      0.01    0.1834E-03  0.1850E-03  0.3415E-02
+| 12   -232.114560375  0.891512E-05       0.381     2        0.03      0.35      0.01    0.2414E-04  0.1513E-04  0.3503E-03
+| 13   -232.114560640  0.265087E-06       0.370     3        0.03      0.34      0.01    0.6621E-05  0.6948E-05  0.1374E-03
+| 14   -232.114560669  0.282871E-07       0.362     4        0.03      0.33      0.01    0.4075E-05  0.1579E-05  0.3007E-04
+| 15   -232.114560670  0.133997E-08       0.352     5        0.03      0.32      0.01    0.4088E-05  0.2099E-06  0.4502E-05
+| ------------------------------------------------------------------------------------------------------------------------
+| REACH CONVERGENCE AFTER  15 CYCLES
+| MAX ERROR = 0.408807E-05   RMS CHANGE = 0.209933E-06   MAX CHANGE = 0.450229E-05
+| -----------------------------------------------
+ ALPHA ELECTRON DENSITY    =   22.0003629456
+ BETA ELECTRON DENSITY     =   20.0003280731
+ ELECTRONIC ENERGY    =   -435.858884705
+ CORE_CORE REPULSION  =    203.744324035
+ TOTAL ENERGY         =   -232.114560670
+
+ @ End Energy calculation
+
+  Skipping one-electron property calculation.
+
+ @ Begin Charge and Dipole Calculation
+
+    ATOMIC CHARGES
+   ATOM          MULLIKEN            LOWDIN
+   C              0.8336            -0.0887
+   C              0.8371            -0.0466
+   C              0.8336            -0.0887
+   C              0.8336            -0.0887
+   C              0.8371            -0.0466
+   C              0.8336            -0.0887
+   H             -0.8377             0.0763
+   H             -0.8289             0.0713
+   H             -0.8377             0.0763
+   H             -0.8377             0.0763
+   H             -0.8289             0.0713
+   H             -0.8377             0.0763
+   TOTAL        -0.0000            -0.0000
+
+    DIPOLE (DEBYE)
+      X         Y         Z        TOTAL
+   -0.0000    0.0000   -0.0000    0.0000
+
+ @ End Charge and Dipole Calculation
+
+
+ @ Output Timing Information
+
+------------- TIMING ---------------
+| INITIAL GUESS TIME  =     0.947751000( 10.52%)
+| DFT GRID OPERATIONS =     0.072009000(  0.80%)
+| TOTAL SCF TIME      =     5.825199000( 64.68%)
+|       TOTAL OP TIME      =     5.392393000( 59.87%)
+|             TOTAL 1e TIME      =     0.047400000(  0.53%)
+|             TOTAL 2e TIME      =     3.683818000( 40.90%)
+|             TOTAL EXC TIME     =     1.593626000( 17.69%)
+|       TOTAL DII TIME      =     0.432795000(  4.81%)
+|             TOTAL DIAG TIME    =     0.018457000(  0.20%)
+| TOTAL TIME          =     9.006390000
+------------------------------------
+| Job cpu time:  0 days  0 hours  0 minutes  9.0 seconds.
+
+ @ Finish Output Timing Information
+
+| Normal Termination. Task Finished on: Mon Dec 21 15:03:11 2026
