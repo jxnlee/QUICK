@@ -17,3 +17,6 @@ debug.*
 *~
 *.bak
 make.in
+
+# exp/run_experiments.sh worktrees, builds and installs
+.exp-work/
