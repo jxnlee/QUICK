@@ -23,7 +23,11 @@
 #   WORK_DIR         worktrees/builds/installs (default: <repo>/.exp-work)
 #   FORCE_BUILD=1    rebuild even if the install is up to date
 #   NSYS=0           skip Nsight Systems, just run QUICK (also used if nsys is missing)
+#   GPU              nvidia-smi index or UUID of the GPU to use (default: 0, or the
+#                    first entry of CUDA_VISIBLE_DEVICES)
 #   COMMIT=1         commit exp/<label> to the current branch at the end
+#   SUMMARY_ONLY=1   only rebuild exp/<label>/summary.tsv from existing results
+#                    (no GPU or toolchain needed), e.g. SUMMARY_ONLY=1 exp/run_experiments.sh giddyup
 #
 # On a cluster, load the toolchain first (e.g. module load gcc cuda cmake) or
 # submit it as a batch job, for example with SLURM:
@@ -45,6 +49,56 @@ CMAKE_EXTRA=${CMAKE_EXTRA:-}
 die()  { echo "Error: $*" >&2; exit 1; }
 note() { echo "==> $*"; }
 
+# ----------------------------------------------------------------- summary
+# total time and energy from the QUICK output; XC kernel time from nsys stats
+summarize() {
+	local b=$1 name=$2 dir="$OUT_ROOT/$1" out stats t e xc
+	out="$dir/$name.out"; stats="$dir/$name.nsys-stats"
+	t=$(awk '/TOTAL TIME/ {print $NF; exit}' "$out" 2> /dev/null)
+	e=$(awk '/TOTAL ENERGY/ {print $NF; exit}' "$out" 2> /dev/null)
+	xc="-	-"
+	if [[ -f "$stats" ]]; then
+		# the kernel table is "CUDA GPU Kernel Summary (cuda_gpu_kern_sum)" in new
+		# nsys and "(gpukernsum)" in old ones; some versions print 1,234,567
+		xc=$(awk '
+			/CUDA GPU Kernel Summary/ {f = 1; next}
+			f && /^ *-+ / {g = 1; next}
+			g && NF == 0 {exit}
+			g {ns = $2; gsub(/,/, "", ns); all += ns; if ($0 ~ /getxc|density/) xc += ns}
+			END {if (all > 0) printf "%.1f\t%.1f", xc / 1e6, 100 * xc / all; else printf "-\t-"}' "$stats")
+	fi
+	printf "%s\t%s\t%s\t%s\t%s\n" "$name" "$b" "${t:--}" "${e:--}" "$xc"
+}
+
+write_summary() {
+	local in_file name b
+	{
+		printf "input\tbranch\ttotal_s\tenergy\txc_kernels_ms\txc_pct_of_gpu\n"
+		for in_file in "${INPUT_LIST[@]}"; do
+			name=$(basename "$in_file" .in)
+			for b in $BRANCHES; do summarize "$b" "$name"; done
+		done
+	} > "$OUT_ROOT/summary.tsv"
+
+	echo
+	column -t -s $'\t' "$OUT_ROOT/summary.tsv" 2> /dev/null || cat "$OUT_ROOT/summary.tsv"
+
+	# flag energies that differ between branches by more than 1e-6 Hartree
+	awk -F'\t' 'NR > 1 && $4 != "-" {
+			if ($1 in ref) {d = $4 - ref[$1]; if (d < 0) d = -d; if (d > 1e-6) printf "WARNING: %s energy differs by %.2e between branches\n", $1, d}
+			else ref[$1] = $4
+		}' "$OUT_ROOT/summary.tsv"
+}
+
+if [[ "${SUMMARY_ONLY:-0}" == 1 ]]; then
+	[[ $# -ge 1 ]] || die "SUMMARY_ONLY=1 needs the label of existing results, e.g. $0 giddyup"
+	OUT_ROOT="$REPO/exp/$1"
+	[[ -d "$OUT_ROOT" ]] || die "no results in $OUT_ROOT"
+	mapfile -t INPUT_LIST < <(for f in "$OUT_ROOT"/*/*.in; do basename "$f"; done | sort -u)
+	write_summary
+	exit 0
+fi
+
 # ---------------------------------------------------------------- preflight
 for tool in git cmake nvcc nvidia-smi; do
 	command -v "$tool" > /dev/null || die "'$tool' not found on PATH (load your CUDA/compiler modules first)."
@@ -54,11 +108,16 @@ if [[ "$NSYS" == 1 ]] && ! command -v nsys > /dev/null; then
 	NSYS=0
 fi
 
-# GPU that will be used: first entry of CUDA_VISIBLE_DEVICES, else GPU 0
-GPU_ID=${CUDA_VISIBLE_DEVICES:-0}; GPU_ID=${GPU_ID%%,*}
+# Pick one GPU and make QUICK use exactly that one. By default CUDA numbers
+# devices fastest-first while nvidia-smi uses PCI order, so on a machine with
+# mixed GPUs "device 0" can be two different cards (the build would then target
+# the wrong architecture). Use PCI order and expose only the chosen GPU.
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+GPU_ID=${GPU:-${CUDA_VISIBLE_DEVICES:-0}}; GPU_ID=${GPU_ID%%,*}
 GPU_NAME=$(nvidia-smi -i "$GPU_ID" --query-gpu=name --format=csv,noheader | head -1)
 GPU_CC=$(nvidia-smi -i "$GPU_ID" --query-gpu=compute_cap --format=csv,noheader | head -1)
 [[ -n "$GPU_CC" ]] || die "could not read the GPU compute capability from nvidia-smi."
+export CUDA_VISIBLE_DEVICES=$GPU_ID
 
 if [[ -z "${QUICK_USER_ARCH:-}" ]]; then
 	case "$GPU_CC" in
@@ -117,6 +176,7 @@ done
 	echo "date:      $(date -Is)"
 	echo "host:      $(hostname)"
 	echo "gpu:       $GPU_NAME (cc $GPU_CC, index $GPU_ID)"
+	nvidia-smi --query-gpu=index,name,compute_cap --format=csv,noheader | sed 's/^/all gpus:  /'
 	echo "driver:    $(nvidia-smi -i "$GPU_ID" --query-gpu=driver_version --format=csv,noheader)"
 	echo "cuda:      $CUDA_VER"
 	echo "arch:      $QUICK_USER_ARCH"
@@ -164,6 +224,7 @@ build_branch() {
 for b in $BRANCHES; do build_branch "$b"; done
 
 # -------------------------------------------------------------------- runs
+nfail=0
 for b in $BRANCHES; do
 	inst="$WORK_DIR/install-$b"
 	dest="$OUT_ROOT/$b"
@@ -171,6 +232,7 @@ for b in $BRANCHES; do
 	for in_file in "${INPUT_LIST[@]}"; do
 		name=$(basename "$in_file" .in)
 		cp -f "$in_file" "$dest/$name.in"
+		rm -f "$dest/$name.out" "$dest/$name.nsys-stats"
 		note "[$b] $name ($(date +%T))"
 		(
 			set +u; source "$inst/quick.rc"; set -u
@@ -179,45 +241,25 @@ for b in $BRANCHES; do
 			else
 				cd "$dest" && "$inst/bin/quick.cuda" "$name.in"
 			fi
-		) > "$dest/$name.profile.log" 2>&1 || echo "    FAILED, see $dest/$name.profile.log"
+		) > "$dest/$name.profile.log" 2>&1 || true
+
+		# nsys exits 0 even when QUICK dies, so judge the run by its output
+		if ! grep -q "TOTAL ENERGY" "$dest/$name.out" 2> /dev/null; then
+			nfail=$((nfail + 1))
+			echo "    FAILED: $(grep -m1 -hE '\[ERROR\]|^\| Error:' "$dest/$name.profile.log" "$dest/$name.out" 2> /dev/null || echo 'no energy in output')"
+			echo "    see $dest/$name.profile.log"
+		elif [[ "$NSYS" == 1 && ! -s "$dest/$name.nsys-stats" ]]; then
+			echo "    WARNING: no nsys stats written, see $dest/$name.profile.log"
+		fi
+		used=$(awk -F: '/CUDA DEVICE NAME/ {sub(/^ */, "", $2); print $2; exit}' "$dest/$name.out" 2> /dev/null)
+		if [[ -n "$used" && "$used" != "$GPU_NAME" ]]; then
+			echo "    WARNING: QUICK ran on '$used', not '$GPU_NAME'"
+		fi
 	done
 done
 
-# ----------------------------------------------------------------- summary
-# total time and energy from the QUICK output; XC kernel time from nsys stats
-summarize() {
-	local b=$1 name=$2 dir="$OUT_ROOT/$1" out stats t e xc
-	out="$dir/$name.out"; stats="$dir/$name.nsys-stats"
-	t=$(awk '/TOTAL TIME/ {print $NF; exit}' "$out" 2> /dev/null)
-	e=$(awk '/TOTAL ENERGY/ {print $NF; exit}' "$out" 2> /dev/null)
-	xc="-	-"
-	if [[ -f "$stats" ]]; then
-		xc=$(awk '
-			/cuda_gpu_kern_sum\)/ {f = 1; next}
-			f && /^ *-+ / {g = 1; next}
-			g && NF == 0 {exit}
-			g {all += $2; if ($0 ~ /getxc|density/) xc += $2}
-			END {if (all > 0) printf "%.1f\t%.1f", xc / 1e6, 100 * xc / all; else printf "-\t-"}' "$stats")
-	fi
-	printf "%s\t%s\t%s\t%s\t%s\n" "$name" "$b" "${t:--}" "${e:--}" "$xc"
-}
-
-{
-	printf "input\tbranch\ttotal_s\tenergy\txc_kernels_ms\txc_pct_of_gpu\n"
-	for in_file in "${INPUT_LIST[@]}"; do
-		name=$(basename "$in_file" .in)
-		for b in $BRANCHES; do summarize "$b" "$name"; done
-	done
-} > "$OUT_ROOT/summary.tsv"
-
-echo
-column -t -s $'\t' "$OUT_ROOT/summary.tsv" 2> /dev/null || cat "$OUT_ROOT/summary.tsv"
-
-# flag energies that differ between branches by more than 1e-6 Hartree
-awk -F'\t' 'NR > 1 && $4 != "-" {
-		if ($1 in ref) {d = $4 - ref[$1]; if (d < 0) d = -d; if (d > 1e-6) printf "WARNING: %s energy differs by %.2e between branches\n", $1, d}
-		else ref[$1] = $4
-	}' "$OUT_ROOT/summary.tsv"
+write_summary
+(( nfail == 0 )) || echo "WARNING: $nfail run(s) failed, see the FAILED lines above."
 
 if [[ "${COMMIT:-0}" == 1 ]]; then
 	git add -f "exp/$LABEL"
