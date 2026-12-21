@@ -1,0 +1,75 @@
+Mode   : Nsight Systems (nsys)
+Binary : /scratch/jsl019/QUICK/.exp-work/install-exp-baseline/bin/quick.cuda
+Input  : /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080_Ti/exp-baseline/ene_H2O_rhf_321g.in
+Output : /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080_Ti/exp-baseline/ene_H2O_rhf_321g.out
+Report : /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080_Ti/exp-baseline/ene_H2O_rhf_321g.nsys-rep
+Stats  : /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080_Ti/exp-baseline/ene_H2O_rhf_321g.nsys-stats
+[ERROR] GPU error: cudaMemcpyToSymbol failure
+  [INFO] At line 1078 in file /scratch/jsl019/QUICK/.exp-work/src-exp-baseline/src/gpu/cuda/gpu_get2e.cu
+  [INFO] Error code: 13
+  [INFO] Error message: invalid device symbol
+Generating '/tmp/nsys-report-2bbd.qdstrm'
+[1/8] [0%                          ] ene_H2O_rhf_321g.nsys-rep[1/8] [0%                          ] ene_H2O_rhf_321g.nsys-rep[1/8] [8%                          ] ene_H2O_rhf_321g.nsys-rep[1/8] [14%                         ] ene_H2O_rhf_321g.nsys-rep[1/8] [=====32%                    ] ene_H2O_rhf_321g.nsys-rep[1/8] [======33%                   ] ene_H2O_rhf_321g.nsys-rep[1/8] [======34%                   ] ene_H2O_rhf_321g.nsys-rep[1/8] [======35%                   ] ene_H2O_rhf_321g.nsys-rep[1/8] [=======36%                  ] ene_H2O_rhf_321g.nsys-rep[1/8] [=======37%                  ] ene_H2O_rhf_321g.nsys-rep[1/8] [=======38%                  ] ene_H2O_rhf_321g.nsys-rep[1/8] [========41%                 ] ene_H2O_rhf_321g.nsys-rep[1/8] [===========51%              ] ene_H2O_rhf_321g.nsys-rep[1/8] [========================98% ] ene_H2O_rhf_321g.nsys-rep[1/8] [========================100%] ene_H2O_rhf_321g.nsys-rep[1/8] [========================100%] ene_H2O_rhf_321g.nsys-rep
+[2/8] [0%                          ] ene_H2O_rhf_321g.sqlite[2/8] [1%                          ] ene_H2O_rhf_321g.sqlite[2/8] [2%                          ] ene_H2O_rhf_321g.sqlite[2/8] [3%                          ] ene_H2O_rhf_321g.sqlite[2/8] [4%                          ] ene_H2O_rhf_321g.sqlite[2/8] [5%                          ] ene_H2O_rhf_321g.sqlite[2/8] [6%                          ] ene_H2O_rhf_321g.sqlite[2/8] [7%                          ] ene_H2O_rhf_321g.sqlite[2/8] [8%                          ] ene_H2O_rhf_321g.sqlite[2/8] [9%                          ] ene_H2O_rhf_321g.sqlite[2/8] [10%                         ] ene_H2O_rhf_321g.sqlite[2/8] [11%                         ] ene_H2O_rhf_321g.sqlite[2/8] [12%                         ] ene_H2O_rhf_321g.sqlite[2/8] [13%                         ] ene_H2O_rhf_321g.sqlite[2/8] [14%                         ] ene_H2O_rhf_321g.sqlite[2/8] [=15%                        ] ene_H2O_rhf_321g.sqlite[2/8] [=16%                        ] ene_H2O_rhf_321g.sqlite[2/8] [=17%                        ] ene_H2O_rhf_321g.sqlite[2/8] [==18%                       ] ene_H2O_rhf_321g.sqlite[2/8] [==19%                       ] ene_H2O_rhf_321g.sqlite[2/8] [==20%                       ] ene_H2O_rhf_321g.sqlite[2/8] [==21%                       ] ene_H2O_rhf_321g.sqlite[2/8] [===22%                      ] ene_H2O_rhf_321g.sqlite[2/8] [===23%                      ] ene_H2O_rhf_321g.sqlite[2/8] [===24%                      ] ene_H2O_rhf_321g.sqlite[2/8] [====25%                     ] ene_H2O_rhf_321g.sqlite[2/8] [====26%                     ] ene_H2O_rhf_321g.sqlite[2/8] [====27%                     ] ene_H2O_rhf_321g.sqlite[2/8] [====28%                     ] ene_H2O_rhf_321g.sqlite[2/8] [=====29%                    ] ene_H2O_rhf_321g.sqlite[2/8] [=====30%                    ] ene_H2O_rhf_321g.sqlite[2/8] [=====31%                    ] ene_H2O_rhf_321g.sqlite[2/8] [=====32%                    ] ene_H2O_rhf_321g.sqlite[2/8] [======33%                   ] ene_H2O_rhf_321g.sqlite[2/8] [======34%                   ] ene_H2O_rhf_321g.sqlite[2/8] [======35%                   ] ene_H2O_rhf_321g.sqlite[2/8] [=======36%                  ] ene_H2O_rhf_321g.sqlite[2/8] [=======37%                  ] ene_H2O_rhf_321g.sqlite[2/8] [=======38%                  ] ene_H2O_rhf_321g.sqlite[2/8] [=======39%                  ] ene_H2O_rhf_321g.sqlite[2/8] [========40%                 ] ene_H2O_rhf_321g.sqlite[2/8] [========41%                 ] ene_H2O_rhf_321g.sqlite[2/8] [========42%                 ] ene_H2O_rhf_321g.sqlite[2/8] [=========43%                ] ene_H2O_rhf_321g.sqlite[2/8] [=========44%                ] ene_H2O_rhf_321g.sqlite[2/8] [=========45%                ] ene_H2O_rhf_321g.sqlite[2/8] [=========46%                ] ene_H2O_rhf_321g.sqlite[2/8] [==========47%               ] ene_H2O_rhf_321g.sqlite[2/8] [==========48%               ] ene_H2O_rhf_321g.sqlite[2/8] [==========49%               ] ene_H2O_rhf_321g.sqlite[2/8] [===========50%              ] ene_H2O_rhf_321g.sqlite[2/8] [===========51%              ] ene_H2O_rhf_321g.sqlite[2/8] [===========52%              ] ene_H2O_rhf_321g.sqlite[2/8] [===========53%              ] ene_H2O_rhf_321g.sqlite[2/8] [============54%             ] ene_H2O_rhf_321g.sqlite[2/8] [============55%             ] ene_H2O_rhf_321g.sqlite[2/8] [============56%             ] ene_H2O_rhf_321g.sqlite[2/8] [============57%             ] ene_H2O_rhf_321g.sqlite[2/8] [=============58%            ] ene_H2O_rhf_321g.sqlite[2/8] [=============59%            ] ene_H2O_rhf_321g.sqlite[2/8] [=============60%            ] ene_H2O_rhf_321g.sqlite[2/8] [==============61%           ] ene_H2O_rhf_321g.sqlite[2/8] [==============62%           ] ene_H2O_rhf_321g.sqlite[2/8] [==============63%           ] ene_H2O_rhf_321g.sqlite[2/8] [==============64%           ] ene_H2O_rhf_321g.sqlite[2/8] [===============65%          ] ene_H2O_rhf_321g.sqlite[2/8] [===============66%          ] ene_H2O_rhf_321g.sqlite[2/8] [===============67%          ] ene_H2O_rhf_321g.sqlite[2/8] [================68%         ] ene_H2O_rhf_321g.sqlite[2/8] [================69%         ] ene_H2O_rhf_321g.sqlite[2/8] [================70%         ] ene_H2O_rhf_321g.sqlite[2/8] [================71%         ] ene_H2O_rhf_321g.sqlite[2/8] [=================72%        ] ene_H2O_rhf_321g.sqlite[2/8] [=================73%        ] ene_H2O_rhf_321g.sqlite[2/8] [=================74%        ] ene_H2O_rhf_321g.sqlite[2/8] [==================75%       ] ene_H2O_rhf_321g.sqlite[2/8] [==================76%       ] ene_H2O_rhf_321g.sqlite[2/8] [==================77%       ] ene_H2O_rhf_321g.sqlite[2/8] [==================78%       ] ene_H2O_rhf_321g.sqlite[2/8] [===================79%      ] ene_H2O_rhf_321g.sqlite[2/8] [===================80%      ] ene_H2O_rhf_321g.sqlite[2/8] [===================81%      ] ene_H2O_rhf_321g.sqlite[2/8] [===================82%      ] ene_H2O_rhf_321g.sqlite[2/8] [====================83%     ] ene_H2O_rhf_321g.sqlite[2/8] [====================84%     ] ene_H2O_rhf_321g.sqlite[2/8] [====================85%     ] ene_H2O_rhf_321g.sqlite[2/8] [=====================86%    ] ene_H2O_rhf_321g.sqlite[2/8] [=====================87%    ] ene_H2O_rhf_321g.sqlite[2/8] [=====================88%    ] ene_H2O_rhf_321g.sqlite[2/8] [=====================89%    ] ene_H2O_rhf_321g.sqlite[2/8] [======================90%   ] ene_H2O_rhf_321g.sqlite[2/8] [======================91%   ] ene_H2O_rhf_321g.sqlite[2/8] [======================92%   ] ene_H2O_rhf_321g.sqlite[2/8] [=======================93%  ] ene_H2O_rhf_321g.sqlite[2/8] [=======================94%  ] ene_H2O_rhf_321g.sqlite[2/8] [=======================95%  ] ene_H2O_rhf_321g.sqlite[2/8] [=======================96%  ] ene_H2O_rhf_321g.sqlite[2/8] [========================97% ] ene_H2O_rhf_321g.sqlite[2/8] [========================98% ] ene_H2O_rhf_321g.sqlite[2/8] [========================99% ] ene_H2O_rhf_321g.sqlite[2/8] [========================100%] ene_H2O_rhf_321g.sqlite[2/8] [========================100%] ene_H2O_rhf_321g.sqlite
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080_Ti/exp-baseline/ene_H2O_rhf_321g.sqlite does not contain NV Tools Extension (NVTX) data.
+[3/8] Executing 'nvtxsum' stats report
+[4/8] Executing 'osrtsum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)      Min (ns)     Max (ns)    StdDev (ns)            Name         
+ --------  ---------------  ---------  -------------  -------------  -----------  -----------  ------------  ----------------------
+     60.9    1,001,395,216         25   40,055,808.6   14,117,539.0        8,950  100,248,334  44,640,501.8  poll                  
+     30.4      500,096,800          1  500,096,800.0  500,096,800.0  500,096,800  500,096,800           0.0  pthread_cond_timedwait
+      8.0      131,735,878        999      131,867.7       28,406.0        1,082   37,398,932   1,282,104.2  ioctl                 
+      0.2        3,149,756         49       64,280.7       14,617.0        9,343    1,867,300     264,519.8  mmap64                
+      0.2        2,475,411         14      176,815.1      106,072.0       30,908    1,358,005     341,689.4  sem_timedwait         
+      0.1        1,276,912          5      255,382.4      161,766.0      149,541      584,149     186,142.6  pthread_create        
+      0.1          990,523         36       27,514.5        8,707.5        3,529      573,802      94,766.0  fclose                
+      0.1          979,346         85       11,521.7       10,768.0        3,386       28,226       3,696.2  open64                
+      0.0          363,264         42        8,649.1        8,680.0        1,572       21,483       3,439.4  fopen                 
+      0.0          316,121         27       11,708.2        5,494.0        1,497      109,163      20,250.6  mmap                  
+      0.0          265,115         83        3,194.2        2,198.0        1,011       22,596       3,356.7  read                  
+      0.0          165,955         24        6,914.8        5,061.0        1,432       28,793       6,580.2  write                 
+      0.0          132,720         15        8,848.0        5,815.0        3,011       25,381       6,386.9  open                  
+      0.0           75,267          1       75,267.0       75,267.0       75,267       75,267           0.0  fgets                 
+      0.0           56,123         36        1,559.0        1,115.5        1,003       16,498       2,564.4  fcntl                 
+      0.0           42,232          8        5,279.0        4,556.0        3,918        9,471       1,794.8  munmap                
+      0.0           19,909          5        3,981.8        3,808.0        3,362        4,890         684.5  mprotect              
+      0.0           18,641          1       18,641.0       18,641.0       18,641       18,641           0.0  fread                 
+      0.0           13,210          1       13,210.0       13,210.0       13,210       13,210           0.0  connect               
+      0.0           12,786          2        6,393.0        6,393.0        3,413        9,373       4,214.4  socket                
+      0.0           12,096          1       12,096.0       12,096.0       12,096       12,096           0.0  fwrite                
+      0.0            7,262          6        1,210.3        1,118.5        1,068        1,594         200.8  dup                   
+      0.0            6,911          1        6,911.0        6,911.0        6,911        6,911           0.0  pipe2                 
+      0.0            2,937          1        2,937.0        2,937.0        2,937        2,937           0.0  bind                  
+      0.0            2,695          1        2,695.0        2,695.0        2,695        2,695           0.0  pthread_mutex_trylock 
+      0.0            1,735          1        1,735.0        1,735.0        1,735        1,735           0.0  signal                
+      0.0            1,158          1        1,158.0        1,158.0        1,158        1,158           0.0  listen                
+
+[5/8] Executing 'cudaapisum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)     Med (ns)    Min (ns)   Max (ns)   StdDev (ns)                 Name               
+ -------- SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080_Ti/exp-baseline/ene_H2O_rhf_321g.sqlite does not contain CUDA kernel data.
+ ---------------  ---------  -----------  -----------  --------  ----------  ------------  ---------------------------------
+     81.5       27,517,752          6  4,586,292.0     92,361.5    16,209  27,111,868  11,035,421.2  cuLibraryLoadData                
+     14.1        4,753,328          3  1,584,442.7  1,902,418.0   348,362   2,502,548   1,111,737.6  cudaMalloc                       
+      4.0        1,338,089          5    267,617.8    257,643.0   224,840     312,308      39,108.2  cudaGetDeviceProperties_v2_v12000
+      0.4          129,105          2     64,552.5     64,552.5     9,815     119,290      77,410.5  cudaMemsetAsync                  
+      0.0            7,112          1      7,112.0      7,112.0     7,112       7,112           0.0  cudaMemcpyToSymbol               
+      0.0            1,425          1      1,425.0      1,425.0     1,425       1,425           0.0  cuModuleGetLoadingMode           
+
+[6/8] Executing 'gpukernsum' stats report
+[7/8] Executing 'gpumemtimesum' stats report
+
+ Time (%)  Total Time (ns)  Count   Avg (ns)     Med (ns)    Min (ns)   Max (ns)   StdDev (ns)    Operation  
+ --------  ---------------  -----  -----------  -----------  ---------  ---------  -----------  -------------
+    100.0        1,773,944      1  1,773,944.0  1,773,944.0  1,773,944  1,773,944          0.0  [CUDA memset]
+
+[8/8] Executing 'gpumemsizesum' stats report
+
+ Total (MB)  Count  Avg (MB)   Med (MB)   Min (MB)   Max (MB)   StdDev (MB)    Operation  
+ ----------  -----  ---------  ---------  ---------  ---------  -----------  -------------
+  1,156.055      1  1,156.055  1,156.055  1,156.055  1,156.055        0.000  [CUDA memset]
+
+Generated:
+    /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080_Ti/exp-baseline/ene_H2O_rhf_321g.nsys-rep
+    /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080_Ti/exp-baseline/ene_H2O_rhf_321g.sqlite
