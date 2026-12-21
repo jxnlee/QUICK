@@ -262,7 +262,7 @@ write_summary
 (( nfail == 0 )) || echo "WARNING: $nfail run(s) failed, see the FAILED lines above."
 
 if [[ "${COMMIT:-0}" == 1 ]]; then
-	git add -f "exp/$LABEL"
+	git add "exp/$LABEL"   # respects .gitignore (keeps .sqlite out)
 	git commit -q -m "exp: results for $LABEL" && note "committed exp/$LABEL to $(git branch --show-current)"
 fi
 note "done: $OUT_ROOT"

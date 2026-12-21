@@ -20,3 +20,6 @@ make.in
 
 # exp/run_experiments.sh worktrees, builds and installs
 .exp-work/
+
+# nsys exports (regenerate with: nsys export --type sqlite <file>.nsys-rep)
+*.sqlite
