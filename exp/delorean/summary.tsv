@@ -1,0 +1,9 @@
+input	branch	total_s	energy	xc_kernels_ms	xc_pct_of_gpu
+ene_benzene_ub3lyp_aug-cc-pvdz_triplet	exp-baseline	114.622487000	-232.114560670	0.0	1.1
+ene_benzene_ub3lyp_aug-cc-pvdz_triplet	exp-xcopt	43.565232000	-232.114560670	0.0	19.9
+ene_caffeine_b3lyp_631+gd	exp-baseline	164.558872000	-680.357508993	0.0	1.1
+ene_caffeine_b3lyp_631+gd	exp-xcopt	82.691424000	-680.357508993	0.0	9.8
+ene_caffeine_ub3lyp_631+gd	exp-baseline	159.405510000	-680.357508981	0.0	1.0
+ene_caffeine_ub3lyp_631+gd	exp-xcopt	83.528392000	-680.357508981	0.0	11.2
+ene_H2O_rhf_321g	exp-baseline	0.685274000	-75.568741690	0.0	0.0
+ene_H2O_rhf_321g	exp-xcopt	0.651802000	-75.568741690	0.0	0.0
