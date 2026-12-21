@@ -1,0 +1,11 @@
+date:      2026-12-21T14:22:12-08:00
+host:      delorean
+gpu:       NVIDIA GeForce RTX 2080 (cc 7.5, index 0)
+driver:    590.48.01
+cuda:      13.1
+arch:      turing
+compiler:  GNU (g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-17))
+cpu:       AMD Ryzen 9 3900X 12-Core Processor
+nsys:      NVIDIA Nsight Systems version 2025.5.2.266-255236693005v0
+branch:    exp-baseline e22fcd5a5978e32aec4b9161be97aa2170cf2a40
+branch:    exp-xcopt e980bbd0f77d0f29b050e5ac5f711eedd8c1f037

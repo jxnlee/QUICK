@@ -1,0 +1,127 @@
+Mode   : Nsight Systems (nsys)
+Binary : /scratch/jsl019/QUICK/.exp-work/install-exp-xcopt/bin/quick.cuda
+Input  : /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080/exp-xcopt/ene_H2O_rhf_321g.in
+Output : /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080/exp-xcopt/ene_H2O_rhf_321g.out
+Report : /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080/exp-xcopt/ene_H2O_rhf_321g.nsys-rep
+Stats  : /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080/exp-xcopt/ene_H2O_rhf_321g.nsys-stats
+Collecting data...
+Generating '/tmp/nsys-report-715b.qdstrm'
+[1/8] [0%                          ] ene_H2O_rhf_321g.nsys-rep[1/8] [0%                          ] ene_H2O_rhf_321g.nsys-rep[1/8] [5%                          ] ene_H2O_rhf_321g.nsys-rep[1/8] [11%                         ] ene_H2O_rhf_321g.nsys-rep[1/8] [=17%                        ] ene_H2O_rhf_321g.nsys-rep[1/8] [==18%                       ] ene_H2O_rhf_321g.nsys-rep[1/8] [===22%                      ] ene_H2O_rhf_321g.nsys-rep[1/8] [====================85%     ] ene_H2O_rhf_321g.nsys-rep[1/8] [========================100%] ene_H2O_rhf_321g.nsys-rep[1/8] [========================100%] ene_H2O_rhf_321g.nsys-rep
+[2/8] [0%                          ] ene_H2O_rhf_321g.sqlite[2KProcessing 8078 events: 
+[2/8] [1%                          ] ene_H2O_rhf_321g.sqlite[2/8] [2%                          ] ene_H2O_rhf_321g.sqlite[2/8] [3%                          ] ene_H2O_rhf_321g.sqlite[2/8] [4%                          ] ene_H2O_rhf_321g.sqlite[2/8] [5%                          ] ene_H2O_rhf_321g.sqlite[2/8] [6%                          ] ene_H2O_rhf_321g.sqlite[2/8] [7%                          ] ene_H2O_rhf_321g.sqlite[2/8] [8%                          ] ene_H2O_rhf_321g.sqlite[2/8] [9%                          ] ene_H2O_rhf_321g.sqlite[2/8] [10%                         ] ene_H2O_rhf_321g.sqlite[2/8] [11%                         ] ene_H2O_rhf_321g.sqlite[2/8] [12%                         ] ene_H2O_rhf_321g.sqlite[2/8] [13%                         ] ene_H2O_rhf_321g.sqlite[2/8] [14%                         ] ene_H2O_rhf_321g.sqlite[2/8] [=15%                        ] ene_H2O_rhf_321g.sqlite[2/8] [=16%                        ] ene_H2O_rhf_321g.sqlite[2/8] [=17%                        ] ene_H2O_rhf_321g.sqlite[2/8] [==18%                       ] ene_H2O_rhf_321g.sqlite[2/8] [==19%                       ] ene_H2O_rhf_321g.sqlite[2/8] [==20%                       ] ene_H2O_rhf_321g.sqlite[2/8] [==21%                       ] ene_H2O_rhf_321g.sqlite[2/8] [===22%                      ] ene_H2O_rhf_321g.sqlite[2/8] [===23%                      ] ene_H2O_rhf_321g.sqlite[2/8] [===24%                      ] ene_H2O_rhf_321g.sqlite[2/8] [====25%                     ] ene_H2O_rhf_321g.sqlite[2/8] [====26%                     ] ene_H2O_rhf_321g.sqlite[2/8] [====27%                     ] ene_H2O_rhf_321g.sqlite[2/8] [====28%                     ] ene_H2O_rhf_321g.sqlite[2/8] [=====29%                    ] ene_H2O_rhf_321g.sqlite[2/8] [=====30%                    ] ene_H2O_rhf_321g.sqlite[2/8] [=====31%                    ] ene_H2O_rhf_321g.sqlite[2/8] [=====32%                    ] ene_H2O_rhf_321g.sqlite[2/8] [======33%                   ] ene_H2O_rhf_321g.sqlite[2/8] [======34%                   ] ene_H2O_rhf_321g.sqlite[2/8] [======35%                   ] ene_H2O_rhf_321g.sqlite[2/8] [=======36%                  ] ene_H2O_rhf_321g.sqlite[2/8] [=======37%                  ] ene_H2O_rhf_321g.sqlite[2/8] [=======38%                  ] ene_H2O_rhf_321g.sqlite[2/8] [=======39%                  ] ene_H2O_rhf_321g.sqlite[2/8] [========40%                 ] ene_H2O_rhf_321g.sqlite[2/8] [========41%                 ] ene_H2O_rhf_321g.sqlite[2/8] [========42%                 ] ene_H2O_rhf_321g.sqlite[2/8] [=========43%                ] ene_H2O_rhf_321g.sqlite[2/8] [=========44%                ] ene_H2O_rhf_321g.sqlite[2/8] [=========45%                ] ene_H2O_rhf_321g.sqlite[2/8] [=========46%                ] ene_H2O_rhf_321g.sqlite[2/8] [==========47%               ] ene_H2O_rhf_321g.sqlite[2/8] [==========48%               ] ene_H2O_rhf_321g.sqlite[2/8] [==========49%               ] ene_H2O_rhf_321g.sqlite[2/8] [===========50%              ] ene_H2O_rhf_321g.sqlite[2/8] [===========51%              ] ene_H2O_rhf_321g.sqlite[2/8] [===========52%              ] ene_H2O_rhf_321g.sqlite[2/8] [===========53%              ] ene_H2O_rhf_321g.sqlite[2/8] [============54%             ] ene_H2O_rhf_321g.sqlite[2/8] [============55%             ] ene_H2O_rhf_321g.sqlite[2/8] [============56%             ] ene_H2O_rhf_321g.sqlite[2/8] [============57%             ] ene_H2O_rhf_321g.sqlite[2/8] [=============58%            ] ene_H2O_rhf_321g.sqlite[2/8] [=============59%            ] ene_H2O_rhf_321g.sqlite[2/8] [=============60%            ] ene_H2O_rhf_321g.sqlite[2/8] [==============61%           ] ene_H2O_rhf_321g.sqlite[2/8] [==============62%           ] ene_H2O_rhf_321g.sqlite[2/8] [==============63%           ] ene_H2O_rhf_321g.sqlite[2/8] [==============64%           ] ene_H2O_rhf_321g.sqlite[2/8] [===============65%          ] ene_H2O_rhf_321g.sqlite[2/8] [===============66%          ] ene_H2O_rhf_321g.sqlite[2/8] [===============67%          ] ene_H2O_rhf_321g.sqlite[2/8] [================68%         ] ene_H2O_rhf_321g.sqlite[2/8] [================69%         ] ene_H2O_rhf_321g.sqlite[2/8] [================70%         ] ene_H2O_rhf_321g.sqlite[2/8] [================71%         ] ene_H2O_rhf_321g.sqlite[2/8] [=================72%        ] ene_H2O_rhf_321g.sqlite[2/8] [=================73%        ] ene_H2O_rhf_321g.sqlite[2/8] [=================74%        ] ene_H2O_rhf_321g.sqlite[2/8] [==================75%       ] ene_H2O_rhf_321g.sqlite[2/8] [==================76%       ] ene_H2O_rhf_321g.sqlite[2/8] [==================77%       ] ene_H2O_rhf_321g.sqlite[2/8] [==================78%       ] ene_H2O_rhf_321g.sqlite[2/8] [===================79%      ] ene_H2O_rhf_321g.sqlite[2/8] [===================80%      ] ene_H2O_rhf_321g.sqlite[2/8] [===================81%      ] ene_H2O_rhf_321g.sqlite[2/8] [===================82%      ] ene_H2O_rhf_321g.sqlite[2/8] [====================83%     ] ene_H2O_rhf_321g.sqlite[2/8] [====================84%     ] ene_H2O_rhf_321g.sqlite[2/8] [====================85%     ] ene_H2O_rhf_321g.sqlite[2/8] [=====================86%    ] ene_H2O_rhf_321g.sqlite[2/8] [=====================87%    ] ene_H2O_rhf_321g.sqlite[2/8] [=====================88%    ] ene_H2O_rhf_321g.sqlite[2/8] [=====================89%    ] ene_H2O_rhf_321g.sqlite[2/8] [======================90%   ] ene_H2O_rhf_321g.sqlite[2/8] [======================91%   ] ene_H2O_rhf_321g.sqlite[2/8] [======================92%   ] ene_H2O_rhf_321g.sqlite[2/8] [=======================93%  ] ene_H2O_rhf_321g.sqlite[2/8] [=======================94%  ] ene_H2O_rhf_321g.sqlite[2/8] [=======================95%  ] ene_H2O_rhf_321g.sqlite[2/8] [=======================96%  ] ene_H2O_rhf_321g.sqlite[2/8] [========================97% ] ene_H2O_rhf_321g.sqlite[2/8] [========================98% ] ene_H2O_rhf_321g.sqlite[2/8] [========================99% ] ene_H2O_rhf_321g.sqlite[2/8] [========================100%] ene_H2O_rhf_321g.sqlite[2/8] [========================100%] ene_H2O_rhf_321g.sqlite
+SKIPPED: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080/exp-xcopt/ene_H2O_rhf_321g.sqlite does not contain NV Tools Extension (NVTX) data.
+[3/8] Executing 'nvtx_sum' stats report
+[4/8] Executing 'osrt_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)      Min (ns)     Max (ns)    StdDev (ns)            Name         
+ --------  ---------------  ---------  -------------  -------------  -----------  -----------  ------------  ----------------------
+     67.7    1,389,114,308         78   17,809,157.8   10,057,638.0        1,280  100,121,944  26,598,089.0  poll                  
+     21.3      436,879,953          1  436,879,953.0  436,879,953.0  436,879,953  436,879,953           0.0  pthread_cond_timedwait
+     10.3      211,687,262        904      234,167.3       23,649.0        1,000   14,683,163     769,080.2  ioctl                 
+      0.2        4,851,089         56       86,626.6        7,680.0        4,680    1,913,353     320,537.0  mmap64                
+      0.2        4,064,446         61       66,630.3        1,360.0        1,000    3,272,912     420,498.9  read                  
+      0.1        1,704,154         22       77,461.5        9,600.0        2,230      363,417     135,322.2  mmap                  
+      0.1        1,307,679         21       62,270.4       20,380.0       15,320      483,166     134,494.4  sem_timedwait         
+      0.0          839,183          3      279,727.7      132,069.0      107,359      599,755     277,427.0  pthread_join          
+      0.0          776,182         16       48,511.4        5,140.0        1,940      352,957     116,911.2  munmap                
+      0.0          584,326          4      146,081.5      145,104.0      126,589      167,529      20,454.4  pthread_create        
+      0.0          264,488         50        5,289.8        1,905.0        1,190       25,980       6,814.3  write                 
+      0.0          194,108         47        4,130.0        3,620.0        2,330        8,070       1,154.2  open64                
+      0.0          170,097         21        8,099.9        9,220.0        1,070       20,159       5,480.2  fclose                
+      0.0          167,359         27        6,198.5        3,460.0        1,470       26,820       5,817.7  fopen                 
+      0.0          109,520         15        7,301.3        4,660.0        2,060       38,040       8,882.5  open                  
+      0.0          102,089         12        8,507.4        4,705.0        2,550       22,500       7,042.4  stat                  
+      0.0           89,310         30        2,977.0        2,710.0        1,030        7,880       1,798.0  close                 
+      0.0           76,590          1       76,590.0       76,590.0       76,590       76,590           0.0  fgets                 
+      0.0           66,210          1       66,210.0       66,210.0       66,210       66,210           0.0  pthread_cond_wait     
+      0.0           20,300          2       10,150.0       10,150.0        7,080       13,220       4,341.6  fread                 
+      0.0           19,189          4        4,797.3        4,875.0        3,160        6,279       1,403.7  pipe2                 
+      0.0           11,629          2        5,814.5        5,814.5        3,030        8,599       3,937.9  socket                
+      0.0           10,880          1       10,880.0       10,880.0       10,880       10,880           0.0  connect               
+      0.0            7,530          3        2,510.0        1,110.0        1,110        5,310       2,424.9  fstat                 
+      0.0            4,880          1        4,880.0        4,880.0        4,880        4,880           0.0  pthread_kill          
+      0.0            3,390          2        1,695.0        1,695.0        1,070        2,320         883.9  fwrite                
+      0.0            1,930          1        1,930.0        1,930.0        1,930        1,930           0.0  pthread_cond_broadcast
+      0.0            1,800          1        1,800.0        1,800.0        1,800        1,800           0.0  pthread_cond_signal   
+      0.0            1,670          1        1,670.0        1,670.0        1,670        1,670           0.0  signal                
+      0.0            1,210          1        1,210.0        1,210.0        1,210        1,210           0.0  bind                  
+      0.0            1,130          1        1,130.0        1,130.0        1,130        1,130           0.0  fcntl                 
+
+[5/8] Executing 'cuda_api_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)      Med (ns)     Min (ns)    Max (ns)   StdDev (ns)                   Name                  
+ --------  ---------------  ---------  ------------  ------------  ----------  ----------  -----------  ---------------------------------------
+     64.0       94,438,293          1  94,438,293.0  94,438,293.0  94,438,293  94,438,293          0.0  cudaDeviceReset                        
+     10.2       15,082,780          7   2,154,682.9     320,647.0      50,599   8,250,789  3,326,112.9  cuLibraryLoadData                      
+      6.7        9,850,488        536      18,377.8       5,485.0       3,290     666,124     82,355.5  cudaMemcpy                             
+      5.4        7,968,035        358      22,257.1       3,815.0       3,150   2,611,417    176,789.9  cudaLaunchKernel                       
+      4.9        7,196,969        674      10,678.0       1,770.0         280   1,389,468     65,640.2  cudaFree                               
+      3.3        4,808,348         13     369,872.9       4,660.0       4,470   4,534,230  1,252,671.9  cudaMemcpyToSymbol                     
+      2.9        4,317,438        479       9,013.4       2,150.0       1,690     345,797     28,582.0  cudaMalloc                             
+      2.1        3,123,695         55      56,794.5       1,580.0         920     329,777    118,682.4  cudaDeviceSynchronize                  
+      0.1          213,940      1,345         159.1         130.0         100       3,550        118.5  cuGetProcAddress_v2                    
+      0.1          155,250         11      14,113.6      12,060.0      11,730      24,950      4,041.0  cudaMemcpyAsync                        
+      0.1          141,330         24       5,888.8       3,820.0       3,580      39,050      7,236.5  cudaMemsetAsync                        
+      0.1          112,740        216         521.9         400.0         320       5,870        568.2  cudaEventCreateWithFlags               
+      0.0           70,919        198         358.2         310.0         280       2,300        190.5  cudaEventDestroy                       
+      0.0           55,279        358         154.4         140.0         100         590         59.8  cuKernelGetName                        
+      0.0           19,969         11       1,815.4       1,460.0       1,380       3,480        735.5  cudaStreamSynchronize                  
+      0.0           18,030         22         819.5         425.0         240       3,720        995.6  cuLibraryGetKernel                     
+      0.0            5,200          5       1,040.0         890.0         780       1,800        427.6  cuInit                                 
+      0.0            3,470          3       1,156.7         460.0         330       2,680      1,320.8  cudaGetDeviceProperties_v12000         
+      0.0            2,970          4         742.5         155.0         140       2,520      1,185.0  cuModuleGetLoadingMode                 
+      0.0            1,760          1       1,760.0       1,760.0       1,760       1,760          0.0  cuCtxSynchronize                       
+      0.0            1,170          3         390.0         350.0         290         530        124.9  cudaGetDriverEntryPointByVersion_v12050
+
+[6/8] Executing 'cuda_gpu_kern_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)                                                  Name                                                
+ --------  ---------------  ---------  ---------  ---------  --------  --------  -----------  ----------------------------------------------------------------------------------------------------
+     55.8        6,356,606         10  635,660.6  631,670.0   629,286   654,503      8,896.6  get2e_kernel_sp()                                                                                   
+     12.3        1,404,565         11  127,687.7  127,688.0   127,655   127,752         35.1  void sytrd4_cta<sytrd_params<double, (int)16, (int)32, (int)32, (int)32, (int)0, (int)1, (int)2>, (…
+      9.8        1,113,091         11  101,190.1  102,439.0    94,726   111,303      5,264.5  void steqr_ker<stedc_params_<double2, double, (int)8, (int)16, (int)128>, double, (int)0>(long, T1:…
+      7.3          835,602         11   75,963.8   76,645.0    25,058   101,766     19,744.3  void laed4_par<stedc_params_<double2, double, (int)8, (int)16, (int)128>>(int, int, int, int *, T1:…
+      3.1          352,020         75    4,693.6    4,640.0     4,480     5,184        209.8  void gemmSN_NN_kernel<double, (int)128, (int)2, (int)4, (int)8, (int)7, (int)4, (bool)0, cublasGemv…
+      2.8          315,732         20   15,786.6   15,761.0    15,553    16,033        173.8  void gemmSN_TN_kernel<double, (int)128, (int)16, (int)2, (int)4, (int)14, (int)15, (bool)0, cublasG…
+      2.0          225,613         11   20,510.3   20,450.0    20,321    21,025        181.2  void laed2_par<stedc_params_<double2, double, (int)8, (int)16, (int)128>>(int, int, int, int *, T1:…
+      1.8          200,460         11   18,223.6   17,217.0    17,185    28,194      3,306.9  volta_dgemm_64x64_nt                                                                                
+      1.0          109,352         11    9,941.1    9,920.0     9,889    10,145         72.0  void ormqr_cta_kernel<double, (int)4, (int)1>(long, long, long, const T1 *, long, long, const T1 *,…
+      0.8           90,086          1   90,086.0   90,086.0    90,086    90,086          0.0  getOEI_kernel()                                                                                     
+      0.5           54,501         11    4,954.6    4,929.0     4,896     5,057         51.3  void laed3_epi2<stedc_params_<double2, double, (int)8, (int)16, (int)128>>(int, int, int, int *, T1…
+      0.3           37,314         33    1,130.7    1,120.0     1,056     1,632        107.2  copy_info_kernel(int, int *)                                                                        
+      0.3           32,129         11    2,920.8    2,912.0     2,816     3,104         70.2  void lansy_M_stage1<double, double, (int)8>(long, const T1 *, unsigned long, T2 *, int)             
+      0.3           31,009         11    2,819.0    2,816.0     2,784     2,880         30.1  void lansy_M_stage2<double, (int)8>(long, T1 *)                                                     
+      0.3           30,690         11    2,790.0    2,720.0     2,688     3,520        243.2  void epilogue<sytrd_params<double, (int)32, (int)8, (int)512, (int)32, (int)16, (int)1, (int)2>, (i…
+      0.3           30,114         11    2,737.6    2,688.0     2,656     3,104        124.2  void scale_max<double, (int)32, (int)32, (int)1>(long, long, T1 *, T1 *, T1 *, int *)               
+      0.3           29,858         11    2,714.4    2,657.0     2,592     2,849        103.1  void laed3_epi1<stedc_params_<double2, double, (int)8, (int)16, (int)128>>(int, int, int, int *, T1…
+      0.2           26,529         10    2,652.9    2,576.0     2,432     3,712        379.9  get2e_kernel_spd()                                                                                  
+      0.2           20,545         11    1,867.7    1,824.0     1,792     2,304        146.1  void laed2_copy<double2, double, (int)256>(int, int, T2 *, int, int *, int *, T2 *, int, int)       
+      0.2           19,745         11    1,795.0    1,792.0     1,760     1,825         26.7  void merge_ker<double, double, (int)128, (int)0, (int)1>(long, long, T2 *, T2 *, long, int *, T2 *,…
+      0.2           18,369         11    1,669.9    1,664.0     1,632     1,697         24.1  void scale_max<double, (int)32, (int)128, (int)0>(long, long, T1 *, T1 *, T1 *, int *)              
+      0.1           16,513         11    1,501.2    1,504.0     1,472     1,536         17.3  void merge_ker<double, double, (int)128, (int)1, (int)1>(long, long, T2 *, T2 *, long, int *, T2 *,…
+      0.1           16,160         11    1,469.1    1,408.0     1,344     1,952        178.4  void hermitianize_matrix_using_upper_triangular_part<double, (long)256>(long, T1 *, long)           
+      0.1           14,912         11    1,355.6    1,344.0     1,344     1,408         21.6  void lacpy_kernel<double, double, (int)5, (int)3>(long, long, const T1 *, long, long, T2 *, long, l…
+      0.1           11,937         11    1,085.2    1,088.0     1,056     1,121         26.7  xx_set_info_ker(int, int *, int)                                                                    
+
+[7/8] Executing 'cuda_gpu_mem_time_sum' stats report
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)   Med (ns)  Min (ns)  Max (ns)   StdDev (ns)           Operation          
+ --------  ---------------  -----  ---------  --------  --------  ---------  -----------  ----------------------------
+     90.1        3,381,484     24  140,895.2     448.0       448  1,702,214    475,843.6  [CUDA memset]               
+      5.0          185,869    410      453.3     448.0       352        800         33.3  [CUDA memcpy Host-to-Device]
+      4.9          184,748    150    1,231.7   1,216.0     1,152      1,760         99.5  [CUDA memcpy Device-to-Host]
+
+[8/8] Executing 'cuda_gpu_mem_size_sum' stats report
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)           Operation          
+ ----------  -----  --------  --------  --------  --------  -----------  ----------------------------
+  1,329.493     24    55.396     0.001     0.001   664.732      187.673  [CUDA memset]               
+      0.499    410     0.001     0.001     0.000     0.005        0.000  [CUDA memcpy Host-to-Device]
+      0.174    150     0.001     0.001     0.000     0.001        0.000  [CUDA memcpy Device-to-Host]
+
+Generated:
+	/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080/exp-xcopt/ene_H2O_rhf_321g.nsys-rep
+	/scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080/exp-xcopt/ene_H2O_rhf_321g.sqlite
+Done. Inspect timeline on host device with:
+  nsys-ui /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080/exp-xcopt/ene_H2O_rhf_321g.nsys-rep
+You can view summary stats at: /scratch/jsl019/QUICK/exp/NVIDIA_GeForce_RTX_2080/exp-xcopt/ene_H2O_rhf_321g.nsys-stats
