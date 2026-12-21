@@ -92,17 +92,25 @@ note "GPU $GPU_NAME (cc $GPU_CC) -> QUICK_USER_ARCH=$QUICK_USER_ARCH, CUDA $CUDA
 note "branches: $BRANCHES"
 note "results:  $OUT_ROOT"
 
-# resolve a branch name to a commit, fetching it from origin if needed
-resolve_ref() {
-	local b=$1
-	if git rev-parse -q --verify "refs/heads/$b^{commit}" > /dev/null; then
-		git rev-parse "refs/heads/$b"
-		return
-	fi
-	git fetch -q origin "+refs/heads/$b:refs/remotes/origin/$b" 2> /dev/null || true
-	git rev-parse -q --verify "refs/remotes/origin/$b^{commit}" \
-		|| die "branch '$b' not found locally or on origin (did you push it?)."
-}
+# Resolve every branch to a commit once. Branches missing locally (e.g. on a
+# fresh clone) are fetched from origin in a single git fetch, so there is at
+# most one SSH connection / key prompt per run.
+declare -A COMMIT
+missing=()
+for b in $BRANCHES; do
+	git rev-parse -q --verify "refs/heads/$b^{commit}" > /dev/null \
+		|| missing+=("+refs/heads/$b:refs/remotes/origin/$b")
+done
+if (( ${#missing[@]} )); then
+	note "fetching ${#missing[@]} branch(es) from origin"
+	git fetch -q origin "${missing[@]}" \
+		|| die "could not fetch from origin (are the branches pushed, and can this machine reach origin?)."
+fi
+for b in $BRANCHES; do
+	COMMIT[$b]=$(git rev-parse -q --verify "refs/heads/$b^{commit}" \
+		|| git rev-parse -q --verify "refs/remotes/origin/$b^{commit}") \
+		|| die "branch '$b' not found locally or on origin."
+done
 
 # ------------------------------------------------------------- system info
 {
@@ -115,13 +123,13 @@ resolve_ref() {
 	echo "compiler:  $COMPILER ($(${CXX:-g++} --version 2> /dev/null | head -1))"
 	echo "cpu:       $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ *//')"
 	echo "nsys:      $([[ "$NSYS" == 1 ]] && nsys --version || echo disabled)"
-	for b in $BRANCHES; do echo "branch:    $b $(resolve_ref "$b")"; done
+	for b in $BRANCHES; do echo "branch:    $b ${COMMIT[$b]}"; done
 } > "$OUT_ROOT/system.txt"
 
 # ------------------------------------------------------------------ builds
 build_branch() {
 	local b=$1 commit src bld inst stamp want
-	commit=$(resolve_ref "$b")
+	commit=${COMMIT[$b]}
 	src="$WORK_DIR/src-$b"; bld="$WORK_DIR/build-$b"; inst="$WORK_DIR/install-$b"
 	stamp="$inst/.exp-build-stamp"
 	want="$commit $QUICK_USER_ARCH $COMPILER $CUDA_VER $CMAKE_EXTRA"
