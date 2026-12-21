@@ -1,0 +1,11 @@
+date:      2026-12-21T14:35:37-0800
+host:      chinotto
+gpu:       NVIDIA GeForce RTX 2080 Ti (cc 7.5, index 0)
+driver:    525.85.12
+cuda:      12.0
+arch:      turing
+compiler:  GNU (g++ (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11))
+cpu:       Intel(R) Xeon(R) CPU E5-2620 v4 @ 2.10GHz
+nsys:      NVIDIA Nsight Systems version 2022.4.2.50-32196742v0
+branch:    exp-baseline e22fcd5a5978e32aec4b9161be97aa2170cf2a40
+branch:    exp-xcopt e980bbd0f77d0f29b050e5ac5f711eedd8c1f037
